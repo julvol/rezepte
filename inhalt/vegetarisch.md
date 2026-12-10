@@ -430,7 +430,7 @@ Das Rezept ist geeignet für 3 Personen und passt in eine Auflaufform von ca. 28
 5. Den Auflauf im auf 200 °C vorgeheizten Backofen für ca. 25 Minuten backen. Dazu passen Nudeln.
 
 ## Burger-Buns
-Quelle: 
+Quelle: https://www.chefkoch.de/rezepte/2876691439969909/Burger-Buns-Broetchen-fuer-Hamburger.html
 
 Das Rezept ergibt 8-10 Burgerbrötchen. Gesamtdauer: 150 Min.
 
