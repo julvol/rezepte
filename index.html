@@ -24,6 +24,12 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/rezepte.css" />
+    <script>
+      // light or dark before the page is drawn, so it doesn't flash white (see initTheme in js/app.js)
+      document.documentElement.dataset.theme =
+        localStorage.getItem("rezepte-theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
@@ -53,6 +59,15 @@
               A+
             </button>
           </span>
+          <button type="button" id="theme" class="theme-toggle">
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+            </svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+            </svg>
+          </button>
         </span>
       </div>
     </header>

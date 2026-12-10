@@ -617,6 +617,35 @@ localStorage.removeItem("rezepte-schrift");
 if (SIZES.includes(saved)) root.style.setProperty("--font-size", `${saved}px`);
 updateSizeButtons();
 
+// light / dark (open item #15): follows the system setting until the button is used, then the choice is
+// remembered. index.html sets the first value before the page is drawn.
+function initTheme() {
+  const button = $("#theme");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const apply = (theme) => {
+    root.dataset.theme = theme;
+    const dark = theme === "dark";
+    button.title = dark ? "Heller Modus" : "Dunkler Modus";
+    button.setAttribute("aria-label", button.title);
+    // the browser bar on phones and the installed app
+    themeColor.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+  };
+  apply(
+    localStorage.getItem("rezepte-theme") || (system.matches ? "dark" : "light"),
+  );
+  button.addEventListener("click", () => {
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("rezepte-theme", theme);
+    apply(theme);
+  });
+  system.addEventListener("change", () => {
+    if (!localStorage.getItem("rezepte-theme"))
+      apply(system.matches ? "dark" : "light");
+  });
+}
+initTheme();
+
 let resizeTimer = 0;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);

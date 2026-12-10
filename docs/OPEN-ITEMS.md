@@ -19,4 +19,4 @@ Each item has a fixed number that stays the same when other items are added or r
 ## App
 
 - [x] **#14 Installable app and offline use:** a web app manifest with icons (a red "R" on yellow, like the section headings of the PDF) and a service worker (network first, as in discgolfstats), so the site can go on a tablet's or phone's home screen and opens offline: all recipes are stored on the first visit, photos and the PDF once they have been shown (a photo that isn't stored is left out offline).
-- [ ] **#15 Dark mode:** a dark color scheme following the system setting (or a toggle), for cooking in the evening. Needs care with the red section headings and the photos.
+- [x] **#15 Dark mode:** a dark color scheme for cooking in the evening. It follows the system setting until the moon/sun button next to A− A A+ is used; then the choice is remembered. Lighter red for the marks and headings, photos slightly dimmed (full brightness full screen); printing stays black on white.

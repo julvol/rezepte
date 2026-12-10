@@ -8,9 +8,48 @@
 :root {
   --font-size: 17px;
   --margin: clamp(12px, 3vw, 40px);
+  /* colors (light; the dark ones are below) */
+  --bg: #fff;
+  --fg: #000;
+  --rule: #000;
+  --hover: #eee;
+  --button-border: #999;
+  --disabled: #999;
+  --disabled-border: #ccc;
+  --icon: #444;
+  --grey: #555;
+  --muted: #777;
   --red: #f00;
   --yellow: #ff0;
-  --grey: #555;
+  --mark: #fff0a0;
+  --target: #ffffb0;
+  --error: #b00;
+  --photo-filter: none;
+}
+
+/* dark mode (open item #15): data-theme is set by the script in index.html and the button in the header.
+   Screen only, so printing stays black on white. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1c1c1c;
+    --fg: #e4e4e4;
+    --rule: #8a8a8a;
+    --hover: #333;
+    --button-border: #6a6a6a;
+    --disabled: #666;
+    --disabled-border: #444;
+    --icon: #ccc;
+    --grey: #aaa;
+    --muted: #8c8c8c;
+    --red: #ff5a50;
+    --yellow: #3d3600;
+    --mark: #6a5800;
+    --target: #4a4310;
+    --error: #ff6b6b;
+    /* photos a little darker, so they don't glare; full brightness when opened full screen */
+    --photo-filter: brightness(0.88);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -21,8 +60,8 @@ body {
   margin: 0;
   font-family: 'LM Roman', 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
   line-height: 1.32;
-  color: #000;
-  background: #fff;
+  color: var(--fg);
+  background: var(--bg);
 }
 
 a { color: inherit; }
@@ -47,8 +86,8 @@ button {
   width: calc(min(100%, 1400px) - 2 * var(--margin));
   margin: 0 auto;
   padding: 0.45rem 0 0.3rem;
-  background: #fff;
-  border-bottom: 0.5px solid #000;
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--rule);
   font-size: 0.85rem;
 }
 
@@ -72,13 +111,14 @@ button {
   border-radius: 3px;
 }
 
-.nav-link:hover, .nav-link:focus-visible { background: #eee; }
+.nav-link:hover, .nav-link:focus-visible { background: var(--hover); }
 
 .header-tools { display: flex; gap: 1em; align-items: baseline; white-space: nowrap; }
 
-.font-size button {
-  border: 0.5px solid #999;
-  background: #fff;
+.font-size button, .theme-toggle {
+  border: 0.5px solid var(--button-border);
+  background: var(--bg);
+  color: var(--fg);
   border-radius: 3px;
   padding: 0 0.35em;
   font-size: 0.85rem;
@@ -86,7 +126,13 @@ button {
 }
 
 .font-size button + button { margin-left: 0.25em; }
-.font-size button:disabled { color: #999; border-color: #ccc; }
+.font-size button:disabled { color: var(--disabled); border-color: var(--disabled-border); }
+
+/* light / dark: shows the moon in light mode and the sun in dark mode */
+.theme-toggle { display: inline-flex; align-items: center; align-self: center; padding: 0.2em 0.35em; }
+.theme-toggle svg { width: 0.95em; height: 0.95em; }
+.theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
 
 /* ---------- page ---------- */
 
@@ -98,13 +144,13 @@ button {
 }
 
 .loading, .error { color: var(--grey); }
-.error { color: #b00; white-space: pre-wrap; }
+.error { color: var(--error); white-space: pre-wrap; }
 
 /* title page (like \maketitle block of the PDF) */
 
 .title-block { text-align: center; margin: 0.2rem 0 0.4rem; }
 /* short rules, centered (full width was too strong on a wide screen) */
-.title-block hr { width: min(12em, 80%); border: 0; border-top: 0.5px solid #000; margin: 0 auto; }
+.title-block hr { width: min(12em, 80%); border: 0; border-top: 0.5px solid var(--rule); margin: 0 auto; }
 .title-block .title { font-size: 1.7rem; font-weight: bold; margin: 0.3rem 0 0; }
 .title-block .version { font-size: 0.85rem; margin-bottom: 0.3rem; }
 .title-block .author { font-size: 1.3rem; margin: 0.2rem 0 0.25rem; }
@@ -125,13 +171,13 @@ button {
   width: 1.9rem;
   height: 1.9rem;
   padding: 0;
-  border: 0.5px solid #999;
+  border: 0.5px solid var(--button-border);
   border-radius: 50%;
-  background: #fff;
-  color: #444;
+  background: var(--bg);
+  color: var(--icon);
 }
 
-.search-button:hover, .search-button:focus-visible, .search.open .search-button { background: #eee; color: #000; }
+.search-button:hover, .search-button:focus-visible, .search.open .search-button { background: var(--hover); color: var(--fg); }
 
 .search input {
   font: inherit;
@@ -139,13 +185,13 @@ button {
   width: 0;
   min-width: 0;
   padding: 0.2em 0;
-  border: 0 solid #999;
+  border: 0 solid var(--button-border);
   border-radius: 3px;
   opacity: 0;
   transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
 }
 
-.search input:focus { outline: none; border-color: #444; }
+.search input:focus { outline: none; border-color: var(--icon); }
 
 .search.open input {
   width: 17em;
@@ -155,9 +201,9 @@ button {
   opacity: 1;
 }
 
-.toc mark { background: #fff0a0; color: inherit; }
-.toc .toc-why { display: block; text-indent: 0; padding-left: 0.6em; font-size: 0.85em; color: #555; }
-.toc .no-hits { padding-left: 0.6em; color: #777; font-style: italic; }
+.toc mark { background: var(--mark); color: inherit; }
+.toc .toc-why { display: block; text-indent: 0; padding-left: 0.6em; font-size: 0.85em; color: var(--grey); }
+.toc .no-hits { padding-left: 0.6em; color: var(--muted); font-style: italic; }
 
 .toc-columns {
   display: grid;
@@ -245,7 +291,7 @@ button {
 
 .sub-recipes { columns: 3 16em; column-gap: 2.5em; }
 .sub-recipe { break-inside: avoid; margin-bottom: 0.9em; }
-.sub-recipe:target h2 { background: #ffffb0; }
+.sub-recipe:target h2 { background: var(--target); }
 
 /* photos */
 
@@ -253,7 +299,7 @@ button {
 .photos .photo-row { display: flex; justify-content: center; gap: 0.6em; flex-wrap: wrap; }
 .photos .photo-row + .photo-row { margin-top: 0.6em; }
 .photos img { max-width: 100%; max-height: 55vh; height: auto; object-fit: contain; }
-.photos img { cursor: zoom-in; }
+.photos img { cursor: zoom-in; filter: var(--photo-filter); }
 
 /* photo full screen */
 .lightbox {
@@ -302,7 +348,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .page:has(> .recipe > .recipe-content) { display: flex; flex-direction: column; padding-bottom: 0.6rem; }
 .recipe:has(> .recipe-content) { flex: 1 0 auto; display: flex; flex-direction: column; }
 .recipe-footer { margin-top: auto; padding-top: 1.2em; }
-.recipe-footer > :first-child { border-top: 0.5px solid #000; padding-top: 0.35em; }
+.recipe-footer > :first-child { border-top: 0.5px solid var(--rule); padding-top: 0.35em; }
 
 /* footer of the start page (as in discgolfstats): copyright left, links right */
 .page:has(> .site-footer) { display: flex; flex-direction: column; padding-bottom: 0.6rem; }
@@ -312,7 +358,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.2em 1em;
-  border-top: 0.5px solid #000;
+  border-top: 0.5px solid var(--rule);
   padding-top: 0.35em;
   font-size: 0.85rem;
   color: var(--grey);
@@ -352,6 +398,6 @@ sup { line-height: 0; }
 }
 
 @media print {
-  .header .nav-link, .font-size, .search { display: none; }
+  .header .nav-link, .font-size, .theme-toggle, .search { display: none; }
   .header { position: static; }
 }

@@ -14,6 +14,7 @@ The recipes are written in markdown ([inhalt/](inhalt/)). From the same files:
 - Each recipe is a page of its own with its own link (e.g. `#/falafel`). To turn the pages, use the links in the header (‹ previous · Inhalt · next ›), the arrow keys, or swipe left/right on a tablet or phone.
 - The layout fits as much as possible on one screen, without scrolling. The ingredients ("Zutaten") and the steps ("Zubereitung") are shown either one below the other, as in the PDF (the ingredients possibly in 2 or 3 columns), or side by side. For every recipe and screen size, the arrangement that needs the least height is chosen. On a phone they are always one below the other.
 - A− / A+ change the font size; the setting is remembered. A resets it to the default.
+- The moon / sun button switches between a light and a dark color scheme. Until it is used, the site follows the system setting; then the choice is remembered.
 - Tapping a photo shows it full screen. With several photos, ‹ / ›, the arrow keys or swiping switch between them; tapping the photo, × or Esc closes it.
 - The site can be installed as an app (e.g. "Zum Startbildschirm hinzufügen" on a tablet) and works offline: all recipes are stored on the first visit, photos and the PDF once they have been shown ([sw.js](sw.js)). Online, the newest version is always loaded. The icons in [icons/](icons/) are drawn by [tools/make-icons.py](tools/make-icons.py).
 - While a recipe is open, the screen stays on, so it does not turn off while cooking (where the browser supports it).
