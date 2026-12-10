@@ -1,6 +1,6 @@
 # Rezepte
 Autor: Julian Vollmer
-Version: v1.65.5 (10.12.26)
+Version: v1.66.1 (10.12.26)
 
 Die Kategorien, in der Reihenfolge, in der sie im PDF und auf der Website erscheinen:
 

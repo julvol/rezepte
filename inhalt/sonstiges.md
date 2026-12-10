@@ -34,6 +34,25 @@ Quelle: https://www.gaumenfreundin.de/baguette-selber-machen/
 2. Backofen auf 250 °C vorheizen. In der untersten Ebene etwas Wasser in die Universalpfanne gießen.
 3. Teig auf eine bemehlte Arbeitsfläche geben (nicht mehr vermengen) und mit einer Teigkarte in 2 Teile teilen. Baguettes formen, auf ein mit Backpapier ausgelegtes Backblech legen, einschneiden und mit Restmehl bestäuben. 25 Minuten Ober-/Unterhitze auf mittlerer Ebene (ggf. eine darunter wenn es zu braun wird) backen.
 
+## Namak Pare
+Quelle: https://www.indianhealthyrecipes.com/namak-para-recipe-namak-pare-nimki/
+
+**Zutaten:**
+- 125 g Mehl 550
+- 125 g Mehl 405
+- 5 g Salz
+- 2 g Ajwain
+- 2 g schwarzer Pfeffer, grob zerstoßen
+- 1 Messerspitze Hing (Asafoetida) (optional)
+- ca. 65 ml Olivenöl
+- ca. 100-120 ml Wasser
+- Öl zum Frittieren
+
+**Zubereitung:**
+1. Trockene Zutaten in einer Schüssel vermischen. Öl dazugeben und mit der Hand gleichmäßig im Teig verteilen. Dann Wasser nach und nach zugeben und mit den Händen verkneten, bis ein fester, straffer Teig entsteht. Nicht zu lange Kneten.
+2. Teig in vier gleich große Kugeln teilen.
+3. Ein Holzbrett mit ein wenig Olivenöl einfetten. Eine Kugel zu einem dünnen Fladen ausrollen. Mit einer Gabel überall einstechen. Rauten schneiden und frittieren. Für die restlichen Kugeln wiederholen.
+
 ## Erdnuss-Dip
 Quelle: https://elavegan.com/de/erdnusssauce-rezept/
 Quellenname: Erdnussdip
