@@ -190,7 +190,7 @@ export function documentTex(index, categories) {
     '\t\\rule{\\textwidth}{0.1pt}\\\\[0.4cm]',
     '',
     // the website, between the name and the table of contents
-    `\t{\\small Website: \\url{${WEBSITE}}}`,
+    `\t{\\small Webversion: \\url{${WEBSITE}}}`,
     '',
     '\\end{center}',
     '\\vspace{0.4cm}',
