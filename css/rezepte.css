@@ -38,9 +38,11 @@ button {
   position: sticky;
   top: 0;
   z-index: 2;
-  display: flex;
+  /* equal side columns, so "Inhalt" is always in the middle of the page */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
-  gap: 1em;
+  column-gap: 1.4em;
   padding: 0.45rem var(--rand) 0.3rem;
   background: #fff;
   border-bottom: 0.5px solid #000;
@@ -49,20 +51,16 @@ button {
 
 .kopf-titel { text-decoration: none; white-space: nowrap; }
 
-.blaettern {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  gap: 1.4em;
-  min-width: 0;
-}
+.kopf-seite { display: flex; align-items: baseline; gap: 1em; min-width: 0; }
+.kopf-links #zurueck { margin-left: auto; }
+.kopf-rechts-seite .kopf-rechts { margin-left: auto; }
 
 .blaettern-link {
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 34%;
+  min-width: 0;
   padding: 0.15em 0.4em;
   border-radius: 3px;
 }
@@ -220,17 +218,26 @@ sup { line-height: 0; }
 .links ul { padding-left: 1.6em; }
 .links li { margin-bottom: 0.25em; }
 
+/* the name gives way to the next-recipe link (it is on the start page anyway) */
+@media (max-width: 900px) {
+  #autor { display: none; }
+}
+
 @media (max-width: 640px) {
   :root { --schrift: 16px; }
-  .kopf { flex-wrap: wrap; row-gap: 0.2em; }
-  .blaettern { order: 3; flex-basis: 100%; justify-content: space-between; gap: 0.5em; }
-  .blaettern-link { max-width: 42%; }
-  #inhalt { flex-shrink: 0; max-width: none; }
-  .kopf-rechts { margin-left: auto; }
+  /* title and buttons in the first row, ‹ previous · Inhalt · next › in the second */
+  .kopf { row-gap: 0.2em; column-gap: 0.5em; }
+  .kopf-seite { display: contents; }
+  .kopf-titel { grid-area: 1 / 1 / 2 / 3; }
+  .kopf-rechts { grid-area: 1 / 3; justify-self: end; }
+  .kopf .blaettern-link { max-width: 100%; }
+  .kopf #zurueck { grid-area: 2 / 1; justify-self: start; margin-left: 0; }
+  .kopf #inhalt { grid-area: 2 / 2; }
+  .kopf #weiter { grid-area: 2 / 3; justify-self: end; }
   #autor { display: none; }
 }
 
 @media print {
-  .kopf .blaettern, .schrift { display: none; }
+  .kopf .blaettern-link, .schrift { display: none; }
   .kopf { position: static; }
 }

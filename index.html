@@ -24,26 +24,28 @@
   </head>
   <body>
     <header class="kopf">
-      <a class="kopf-titel" href="#/"
-        ><b>Rezepte</b> – <span id="version"></span
-      ></a>
-      <nav class="blaettern" aria-label="Blättern">
+      <div class="kopf-seite kopf-links">
+        <a class="kopf-titel" href="#/"
+          ><b>Rezepte</b> – <span id="version"></span
+        ></a>
         <a id="zurueck" class="blaettern-link" href="#/" hidden
           >‹ <span></span
         ></a>
-        <a id="inhalt" class="blaettern-link" href="#/" hidden>Inhalt</a>
+      </div>
+      <a id="inhalt" class="blaettern-link" href="#/" hidden>Inhalt</a>
+      <div class="kopf-seite kopf-rechts-seite">
         <a id="weiter" class="blaettern-link" href="#/" hidden
           ><span></span> ›</a
         >
-      </nav>
-      <span class="kopf-rechts">
-        <span class="schrift" role="group" aria-label="Schriftgröße">
-          <button type="button" id="kleiner" title="Schrift kleiner">A−</button>
-          <button type="button" id="normal" title="Schriftgröße zurücksetzen">A</button>
-          <button type="button" id="groesser" title="Schrift größer">A+</button>
+        <span class="kopf-rechts">
+          <span class="schrift" role="group" aria-label="Schriftgröße">
+            <button type="button" id="kleiner" title="Schrift kleiner">A−</button>
+            <button type="button" id="normal" title="Schriftgröße zurücksetzen">A</button>
+            <button type="button" id="groesser" title="Schrift größer">A+</button>
+          </span>
+          <span id="autor"></span>
         </span>
-        <span id="autor"></span>
-      </span>
+      </div>
     </header>
     <main id="seite" class="seite" tabindex="-1">
       <p class="laden">Rezepte werden geladen …</p>
