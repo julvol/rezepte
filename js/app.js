@@ -248,7 +248,7 @@ function homeHtml(data) {
     <footer class="site-footer">
       <div class="site-footer-row">
         <small>${COPYRIGHT}</small>
-        <small><a href="Rezepte.pdf">${LINK_ICON}PDF</a> &middot; <a href="https://github.com/julvol/rezepte" target="_blank" rel="noopener">${LINK_ICON}GitHub</a></small>
+        <small><a href="/">${LINK_ICON}julvol.github.io</a> &middot; <a href="Rezepte.pdf">${LINK_ICON}PDF</a> &middot; <a href="https://github.com/julvol/rezepte" target="_blank" rel="noopener">${LINK_ICON}GitHub</a></small>
       </div>
     </footer>`;
 }

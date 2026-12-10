@@ -9,7 +9,7 @@ The recipes are written in markdown ([inhalt/](inhalt/)). From the same files:
 
 ## Website
 
-- The start page shows the title block and the table of contents of the PDF; the red **X** marks are the same as in the PDF. Its footer links to the PDF and to this repository.
+- The start page shows the title block and the table of contents of the PDF; the red **X** marks are the same as in the PDF. Its footer links to the landing page [julvol.github.io](https://julvol.github.io/), to the PDF and to this repository.
 - The magnifying glass next to "Inhaltsverzeichnis" opens a search field that filters the table of contents while typing, by recipe name, ingredients ("Zutaten") and steps ("Zubereitung"), sub-recipes included. Case and umlauts are ignored ("kase" finds "Käse"); with several words, all of them must match. Below each hit, the matching ingredients (or a short excerpt of the step) show why it was found. Enter opens the first hit, Esc clears and closes the field.
 - Each recipe is a page of its own with its own link (e.g. `#/falafel`). To turn the pages, use the links in the header (‹ previous · Inhalt · next ›), the arrow keys, or swipe left/right on a tablet or phone.
 - The layout fits as much as possible on one screen, without scrolling. The ingredients ("Zutaten") and the steps ("Zubereitung") are shown either one below the other, as in the PDF (the ingredients possibly in 2 or 3 columns), or side by side. For every recipe and screen size, the arrangement that needs the least height is chosen. On a phone they are always one below the other.
