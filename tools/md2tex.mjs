@@ -19,6 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT_DIR = join(ROOT, 'inhalt');
 const PHOTO_DIR = join(ROOT, 'bilder');
 const BUILD = join(ROOT, 'build');
+const WEBSITE = 'https://julvol.github.io/rezepte/'; // on the first page of the PDF
 
 // ---------- inline text ----------
 
@@ -186,9 +187,13 @@ export function documentTex(index, categories) {
     '',
     `\t{\\Large ${escapeTex(index.author)}}`,
     '',
-    '\t\\rule{\\textwidth}{0.1pt}\\\\[1cm]',
+    '\t\\rule{\\textwidth}{0.1pt}\\\\[0.4cm]',
+    '',
+    // the website, between the name and the table of contents
+    `\t{\\small Website: \\url{${WEBSITE}}}`,
     '',
     '\\end{center}',
+    '\\vspace{0.4cm}',
     '\\tableofcontents',
   );
 
