@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadRecipes, documentTex, inlineTex } from "../tools/md2tex.mjs";
 import { parseCategory, slugify, tocName, COLUMN_BREAK } from "../js/parser.js";
-import { fold, queryWords, searchUnit, matchUnit, highlightParts } from "../js/search.js";
+import { fold, queryWords, searchUnit, matchUnit, highlightParts, excerpt } from "../js/search.js";
 
 const { index, categories } = loadRecipes();
 const recipes = categories.flatMap((c) => c.children);
@@ -103,6 +103,22 @@ test("search: by name and ingredient, umlauts and case ignored, all words must m
   assert.deepEqual(matchUnit(sub, queryWords("grundrezepte")).ingredients, []);
   assert.deepEqual(matchUnit(sub, queryWords("pfannkuchen sahne")).ingredients, ["200 ml Sahne"]);
   assert.equal(matchUnit(sub, queryWords("sahne milch")), null);
+});
+
+test("search: words found only in the steps show an excerpt of the step", () => {
+  const cat = parseCategory("# K\n## Kuchen\n**Zutaten:**\n- 2 Eier\n- 100 g Zucker\n\n**Zubereitung:**\n1. Die Eier mit dem Zucker schaumig schlagen, dann vorsichtig das Mehl unterheben und alles in eine gefettete Form füllen.\n2. Im Ofen backen.\n");
+  const unit = searchUnit(cat.children[0]);
+  assert.equal(unit.steps.length, 2);
+  const m = matchUnit(unit, queryWords("eier mehl"));
+  assert.deepEqual(m.ingredients, ["2 Eier"]);
+  assert.equal(m.steps.length, 1);
+  assert.match(m.steps[0], /^….*Mehl unterheben.*…$/);
+  assert.ok(m.steps[0].length < 60);
+  assert.equal(excerpt("Im Ofen backen.", "ofen"), "Im Ofen backen.");
+  assert.equal(matchUnit(unit, queryWords("eier hefe")), null);
+
+  const find = (q) => recipes.filter((r) => matchUnit(searchUnit(r), queryWords(q))).map((r) => tocName(r));
+  assert.ok(find("zerbroseln").includes("Ofenkürbis mit Feta"));
 });
 
 test("search: highlighting maps folded matches back to the original text", () => {

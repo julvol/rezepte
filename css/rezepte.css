@@ -111,14 +111,45 @@ button {
 .inhalt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.5em; row-gap: 0.2em; margin: 0.3rem 0; }
 .inhalt h2 { font-size: 1.3rem; margin: 0; }
 
-.suche {
+/* search: a round button with a magnifying glass that expands into the field (as in discgolfstats) */
+.suche { display: flex; align-items: center; gap: 0.4em; align-self: center; }
+
+.suche-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 0.5px solid #999;
+  border-radius: 50%;
+  background: #fff;
+  color: #444;
+}
+
+.suche-knopf:hover, .suche-knopf:focus-visible, .suche.offen .suche-knopf { background: #eee; color: #000; }
+
+.suche input {
   font: inherit;
   font-size: 0.9rem;
-  width: 17em;
-  max-width: 100%;
-  padding: 0.15em 0.45em;
-  border: 0.5px solid #999;
+  width: 0;
+  min-width: 0;
+  padding: 0.2em 0;
+  border: 0 solid #999;
   border-radius: 3px;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.suche input:focus { outline: none; border-color: #444; }
+
+.suche.offen input {
+  width: 17em;
+  max-width: calc(100vw - 2 * var(--rand) - 2.5rem);
+  padding: 0.2em 0.5em;
+  border-width: 0.5px;
+  opacity: 1;
 }
 
 .toc mark { background: #fff0a0; color: inherit; }

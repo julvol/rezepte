@@ -131,10 +131,9 @@ function bodyHtml(node, notes) {
 // the table of contents, filtered by the search words (all categories and links when there are none)
 function tocHtml(categories, words) {
   const item = (cls, href, node, match) => {
-    const why = match && match.ingredients.length
-      ? `<span class="toc-treffer">${match.ingredients.slice(0, 3).map((t) => marked(t, words)).join(' · ')}</span>`
-      : '';
-    return `<li class="${cls}${match ? ' treffer' : ''}"><a href="#/${href}">${tocLabel(node, words)}${why}</a></li>`;
+    // why it was found: the matching ingredients, or an excerpt of the step
+    const why = match ? [...match.ingredients.slice(0, 3), ...match.steps].map((t) => marked(t, words)).join(' · ') : '';
+    return `<li class="${cls}${match ? ' treffer' : ''}"><a href="#/${href}">${tocLabel(node, words)}${why ? `<span class="toc-treffer">${why}</span>` : ''}</a></li>`;
   };
   const columns = [];
   categories.forEach((cat, i) => {
@@ -173,27 +172,57 @@ function homeHtml(data) {
     <section class="inhalt">
       <div class="inhalt-kopf">
         <h2>Inhaltsverzeichnis</h2>
-        <input type="search" id="suche" class="suche" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen"
-          autocomplete="off" spellcheck="false" value="${esc(searchQuery)}">
+        <div class="suche${searchQuery ? ' offen' : ''}" id="suchbox">
+          <button type="button" class="suche-knopf" id="suche-knopf" aria-label="Suchen" title="Rezept oder Zutat suchen"
+            aria-expanded="${searchQuery ? 'true' : 'false'}" aria-controls="suche">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>
+            </svg>
+          </button>
+          <input type="search" id="suche" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen"
+            autocomplete="off" spellcheck="false" value="${esc(searchQuery)}" tabindex="${searchQuery ? 0 : -1}">
+        </div>
       </div>
       <div class="toc-spalten" id="toc">${tocHtml(categories, queryWords(searchQuery))}</div>
     </section>`;
 }
 
 function initSearch() {
+  const box = $('#suchbox');
+  const toggle = $('#suche-knopf');
   const input = $('#suche');
   const toc = $('#toc');
-  input.addEventListener('input', () => {
-    searchQuery = input.value;
-    toc.innerHTML = tocHtml(data.categories, queryWords(searchQuery));
+  const setOpen = (open) => {
+    box.classList.toggle('offen', open);
+    toggle.setAttribute('aria-expanded', open);
+    input.tabIndex = open ? 0 : -1;
+  };
+  const setQuery = (q) => {
+    input.value = q;
+    searchQuery = q;
+    toc.innerHTML = tocHtml(data.categories, queryWords(q));
+  };
+  input.addEventListener('input', () => setQuery(input.value));
+  // magnifying glass (as in discgolfstats): opens the field; closes it again if it is empty
+  toggle.addEventListener('mousedown', (e) => e.preventDefault()); // keeps the focus, so blur below doesn't fire first
+  toggle.addEventListener('click', () => {
+    if (box.classList.contains('offen') && !input.value) {
+      setOpen(false);
+      input.blur();
+    } else {
+      setOpen(true);
+      input.focus();
+    }
   });
+  input.addEventListener('blur', () => { if (!input.value) setOpen(false); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       const first = toc.querySelector('.treffer a'); // not a recipe that is only listed for its sub-recipes
       if (first) location.hash = first.getAttribute('href');
-    } else if (e.key === 'Escape' && input.value) {
-      input.value = '';
-      input.dispatchEvent(new Event('input'));
+    } else if (e.key === 'Escape') {
+      setQuery('');
+      setOpen(false);
+      input.blur();
     }
   });
 }
