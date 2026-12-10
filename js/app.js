@@ -312,19 +312,35 @@ document.addEventListener('touchend', (e) => {
 
 // font size
 const SIZES = [14, 15, 16, 17, 18, 20, 22, 24];
+const root = document.documentElement;
+const currentSize = () => parseFloat(getComputedStyle(root).fontSize);
+// the size without the user's setting (17px, 16px on phones)
+function defaultSize() {
+  const own = root.style.getPropertyValue('--schrift');
+  root.style.removeProperty('--schrift');
+  const px = currentSize();
+  if (own) root.style.setProperty('--schrift', own);
+  return px;
+}
+function updateSizeButtons() {
+  const cur = currentSize();
+  $('#kleiner').disabled = cur <= SIZES[0];
+  $('#groesser').disabled = cur >= SIZES[SIZES.length - 1];
+  $('#normal').disabled = cur === defaultSize();
+}
 function setSize(px) {
-  if (px) {
-    document.documentElement.style.setProperty('--schrift', `${px}px`);
+  if (px && px !== defaultSize()) {
+    root.style.setProperty('--schrift', `${px}px`);
     localStorage.setItem('rezepte-schrift', String(px));
   } else {
-    document.documentElement.style.removeProperty('--schrift');
+    root.style.removeProperty('--schrift');
     localStorage.removeItem('rezepte-schrift');
   }
-  $('#normal').disabled = !px;
+  updateSizeButtons();
   if (data) arrange(seite);
 }
 function stepSize(dir) {
-  const cur = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const cur = currentSize();
   const i = SIZES.findIndex((s) => s >= cur);
   setSize(SIZES[Math.max(0, Math.min(SIZES.length - 1, (i < 0 ? SIZES.length - 1 : i) + dir))]);
 }
@@ -332,13 +348,16 @@ $('#kleiner').addEventListener('click', () => stepSize(-1));
 $('#groesser').addEventListener('click', () => stepSize(1));
 $('#normal').addEventListener('click', () => setSize(0));
 const saved = parseFloat(localStorage.getItem('rezepte-schrift'));
-if (SIZES.includes(saved)) document.documentElement.style.setProperty('--schrift', `${saved}px`);
-$('#normal').disabled = !SIZES.includes(saved);
+if (SIZES.includes(saved)) root.style.setProperty('--schrift', `${saved}px`);
+updateSizeButtons();
 
 let resizeTimer = 0;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => data && arrange(seite), 150);
+  resizeTimer = setTimeout(() => {
+    updateSizeButtons(); // the default differs between phone and larger screens
+    if (data) arrange(seite);
+  }, 150);
 });
 
 // ---------- start ----------
