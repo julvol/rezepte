@@ -101,7 +101,7 @@ button {
 
 .title-block { text-align: center; margin: 0.2rem 0 0.4rem; }
 /* short rules, centered (full width was too strong on a wide screen) */
-.title-block hr { width: min(16em, 80%); border: 0; border-top: 0.5px solid #000; margin: 0 auto; }
+.title-block hr { width: min(12em, 80%); border: 0; border-top: 0.5px solid #000; margin: 0 auto; }
 .title-block .title { font-size: 1.7rem; font-weight: bold; margin: 0.3rem 0 0; }
 .title-block .version { font-size: 0.85rem; margin-bottom: 0.3rem; }
 .title-block .author { font-size: 1.3rem; margin: 0.2rem 0 0.25rem; }
@@ -176,7 +176,7 @@ button {
 .toc .toc-links { margin-top: 1.2em; }
 .toc .toc-recipe { padding-left: 1.2em; text-indent: -0.6em; }
 .toc .toc-sub { padding-left: 2.2em; font-size: 0.92em; }
-.toc a { text-decoration: none; display: block; padding: 0.02em 0; }
+.toc a, .toc .toc-sec > span { text-decoration: none; display: block; padding: 0.02em 0; }
 .toc a:hover { text-decoration: underline; }
 .marker { color: var(--red); font-weight: bold; }
 

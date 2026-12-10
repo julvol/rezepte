@@ -210,7 +210,7 @@ function tocHtml(categories, words) {
     if (!items.length)
       items.push('<li class="no-hits">keine Treffer</li>');
     columns.push(
-      `<ul class="toc"><li class="toc-sec"><a href="#/${cat.children[0].slug}">${esc(tocName(cat))}</a></li>${items.join("")}</ul>`,
+      `<ul class="toc"><li class="toc-sec"><span>${esc(tocName(cat))}</span></li>${items.join("")}</ul>`,
     );
   });
   return columns.join("");
