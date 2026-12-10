@@ -18,5 +18,5 @@ Each item has a fixed number that stays the same when other items are added or r
 
 ## App
 
-- [ ] **#14 Installable app and offline use:** a web app manifest and a service worker (as in discgolfstats), so the site can go on a tablet's or phone's home screen and opens offline with the recipes and photos of the last visit.
+- [x] **#14 Installable app and offline use:** a web app manifest with icons (a red "R" on yellow, like the section headings of the PDF) and a service worker (network first, as in discgolfstats), so the site can go on a tablet's or phone's home screen and opens offline: all recipes are stored on the first visit, photos and the PDF once they have been shown (a photo that isn't stored is left out offline).
 - [ ] **#15 Dark mode:** a dark color scheme following the system setting (or a toggle), for cooking in the evening. Needs care with the red section headings and the photos.

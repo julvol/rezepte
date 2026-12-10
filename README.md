@@ -15,6 +15,7 @@ The recipes are written in markdown ([inhalt/](inhalt/)). From the same files:
 - The layout fits as much as possible on one screen, without scrolling. The ingredients ("Zutaten") and the steps ("Zubereitung") are shown either one below the other, as in the PDF (the ingredients possibly in 2 or 3 columns), or side by side. For every recipe and screen size, the arrangement that needs the least height is chosen. On a phone they are always one below the other.
 - A− / A+ change the font size; the setting is remembered. A resets it to the default.
 - Tapping a photo shows it full screen. With several photos, ‹ / ›, the arrow keys or swiping switch between them; tapping the photo, × or Esc closes it.
+- The site can be installed as an app (e.g. "Zum Startbildschirm hinzufügen" on a tablet) and works offline: all recipes are stored on the first visit, photos and the PDF once they have been shown ([sw.js](sw.js)). Online, the newest version is always loaded. The icons in [icons/](icons/) are drawn by [tools/make-icons.py](tools/make-icons.py).
 - While a recipe is open, the screen stays on, so it does not turn off while cooking (where the browser supports it).
 - Each recipe page has a footer with its footnotes and its source ("Quelle"), at the bottom of the screen if the recipe is shorter. The page "Links zu den Originalrezepten" lists all sources, as in the PDF.
 
@@ -71,4 +72,4 @@ The website uses Latin Modern (the font of the PDF), subset to Latin characters 
 
 ## License
 
-The code (`index.html`, `css/`, `js/`, `tools/`, `tests/`) is under the [MIT License](LICENSE). The recipes, photos and the PDF (`inhalt/`, `bilder/`, `Rezepte.pdf`) are not: all rights reserved, and recipes adapted from the sources named in them remain with their authors.
+The code (`index.html`, `sw.js`, `manifest.webmanifest`, `css/`, `js/`, `icons/`, `tools/`, `tests/`) is under the [MIT License](LICENSE). The recipes, photos and the PDF (`inhalt/`, `bilder/`, `Rezepte.pdf`) are not: all rights reserved, and recipes adapted from the sources named in them remain with their authors.

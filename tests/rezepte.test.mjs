@@ -128,3 +128,18 @@ test("search: highlighting maps folded matches back to the original text", () =>
   assert.equal(html("Tomate, Tomaten", "tomate"), "[Tomate], [Tomate]n");
   assert.equal(html("Feta", ""), "Feta");
 });
+
+test("app: the files the service worker stores and the manifest icons exist", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const root = new URL("../", import.meta.url);
+  const sw = readFileSync(new URL("sw.js", root), "utf8");
+  const list = sw.match(/const SITE_FILES = \[([\s\S]*?)\];/)[1];
+  const files = [...list.matchAll(/"([^"]+)"/g)].map((m) => m[1]).filter((f) => f !== "./");
+  assert.ok(files.length > 5);
+  for (const f of files) assert.ok(existsSync(new URL(f, root)), `sw.js: ${f} is missing`);
+  const manifest = JSON.parse(readFileSync(new URL("manifest.webmanifest", root), "utf8"));
+  for (const icon of manifest.icons) assert.ok(existsSync(new URL(icon.src, root)), `manifest: ${icon.src} is missing`);
+  // every font the stylesheet uses is stored for offline use
+  const css = readFileSync(new URL("css/rezepte.css", root), "utf8");
+  for (const [, font] of css.matchAll(/url\(['"]?\.\.\/(fonts\/[^'")]+)/g)) assert.ok(files.includes(font), `sw.js: ${font} not stored`);
+});

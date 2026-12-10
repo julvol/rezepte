@@ -621,3 +621,8 @@ try {
 } catch (e) {
   seite.innerHTML = `<p class="fehler">Die Rezepte konnten nicht geladen werden.\n${esc(String(e.message || e))}</p>`;
 }
+
+// installable app and offline use (see sw.js)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}

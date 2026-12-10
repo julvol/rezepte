@@ -23,7 +23,8 @@ SOFTWARE.
 ---
 
 Scope: the MIT License above covers the code of this repository only
-(index.html, css/, js/, tools/, tests/, .github/).
+(index.html, sw.js, manifest.webmanifest, css/, js/, icons/, tools/, tests/,
+.github/).
 
 It does not cover the recipes and pictures: inhalt/, bilder/ and Rezepte.pdf
 are © julvol, all rights reserved. Many recipes are adapted from the sources
