@@ -43,7 +43,10 @@ button {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
   column-gap: 1.4em;
-  padding: 0.45rem var(--margin) 0.3rem;
+  /* as wide as the content of the page (and its footer line): see .page */
+  width: calc(min(100%, 1400px) - 2 * var(--margin));
+  margin: 0 auto;
+  padding: 0.45rem 0 0.3rem;
   background: #fff;
   border-bottom: 0.5px solid #000;
   font-size: 0.85rem;
@@ -88,7 +91,7 @@ button {
 /* ---------- page ---------- */
 
 .page {
-  max-width: 1400px;
+  max-width: 1400px; /* also in .header */
   margin: 0 auto;
   padding: 0.6rem var(--margin) 2.5rem;
   outline: none;
@@ -334,11 +337,6 @@ sup { line-height: 0; }
 .links ul { padding-left: 1.6em; }
 .links li { margin-bottom: 0.25em; }
 
-/* the name gives way to the next-recipe link (it is on the start page anyway) */
-@media (max-width: 900px) {
-  #author { display: none; }
-}
-
 @media (max-width: 640px) {
   :root { --font-size: 16px; }
   /* title and buttons in the first row, ‹ previous · Inhalt · next › in the second */
@@ -350,7 +348,6 @@ sup { line-height: 0; }
   .header #prev { grid-area: 2 / 1; justify-self: start; margin-left: 0; }
   .header #contents { grid-area: 2 / 2; }
   .header #next { grid-area: 2 / 3; justify-self: end; }
-  #author { display: none; }
   .site-footer-row { flex-direction: column; align-items: center; }
 }
 

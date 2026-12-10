@@ -247,11 +247,14 @@ function homeHtml(data) {
     </section>
     <footer class="site-footer">
       <div class="site-footer-row">
-        <small>&copy; 2026 julvol</small>
+        <small>${COPYRIGHT}</small>
         <small><a href="Rezepte.pdf">${LINK_ICON}PDF</a> &middot; <a href="https://github.com/julvol/rezepte" target="_blank" rel="noopener">${LINK_ICON}GitHub</a></small>
       </div>
     </footer>`;
 }
+
+// on every page: in the footer of the start page and in front of the source on the other pages
+const COPYRIGHT = "&copy; 2026 julvol";
 
 // arrow out of a square in front of the footer links (as in discgolfstats)
 const LINK_ICON =
@@ -314,17 +317,17 @@ function recipeHtml(recipe) {
   }
   if (hasSeparator(recipe)) html += '<div class="separator">Ξ · Ξ · Ξ</div>';
 
-  // footer of the page: footnotes, then the source(s) (sub-recipes with their own source by name)
+  // footer of the page: footnotes, then copyright · source, then the sources of sub-recipes by name
   let footer = "";
   if (notes.length)
     footer += `<div class="footnotes">${notes.map((n, i) => `<p><sup>${i + 1}</sup> ${n}</p>`).join("")}</div>`;
   const source = recipe.meta.Quelle || recipe.category.meta.Quelle;
-  if (source) footer += `<div class="source">Quelle: ${sourceHtml(source)}</div>`;
+  footer += `<div class="source">${COPYRIGHT}${source ? ` &middot; Quelle: ${sourceHtml(source)}` : ""}</div>`;
   for (const s of recipe.children) {
     if (s.meta.Quelle)
       footer += `<div class="source">Quelle ${esc(tocName(s))}: ${sourceHtml(s.meta.Quelle)}</div>`;
   }
-  return `<article class="recipe"><div class="recipe-content">${html}</div>${footer ? `<footer class="recipe-footer">${footer}</footer>` : ""}</article>`;
+  return `<article class="recipe"><div class="recipe-content">${html}</div><footer class="recipe-footer">${footer}</footer></article>`;
 }
 
 /** Same list as the last page of the PDF (see linksTex in tools/md2tex.mjs). */
@@ -351,7 +354,7 @@ function linksHtml(data) {
       out.push(...withSource.map(([n, s]) => item(n, s)));
     }
   }
-  return `<article class="recipe links"><div class="section-title">Links zu den Originalrezepten</div><ul>${out.join("")}</ul></article>`;
+  return `<article class="recipe links"><div class="recipe-content"><div class="section-title">Links zu den Originalrezepten</div><ul>${out.join("")}</ul></div><footer class="recipe-footer"><div class="source">${COPYRIGHT}</div></footer></article>`;
 }
 
 // ---------- compact layout ----------
@@ -628,7 +631,6 @@ window.addEventListener("resize", () => {
 try {
   data = await loadAll();
   $("#version").textContent = data.index.version;
-  $("#author").textContent = data.index.author;
   await document.fonts.ready;
   window.addEventListener("hashchange", show);
   show();
