@@ -26,10 +26,9 @@ async function loadAll() {
   const unique = (s) => { let u = s; let n = 2; while (used.has(u)) u = `${s}-${n++}`; used.add(u); return u; };
   used.add('links');
   for (const cat of categories) {
-    cat.children.forEach((recipe, ri) => {
+    cat.children.forEach((recipe) => {
       recipe.slug = unique(slugify(recipe.title));
       recipe.category = cat;
-      recipe.firstInCategory = ri === 0;
       recipe.children.forEach((sub) => { sub.slug = slugify(sub.title); });
       pages.push(recipe);
     });
@@ -153,7 +152,6 @@ function homeHtml(data) {
 function recipeHtml(recipe) {
   const notes = [];
   let html = '';
-  if (recipe.firstInCategory) html += `<div class="sektion">${inlineHtml(recipe.category.title, notes)}</div>`;
   html += `<h1>${inlineHtml(recipe.title, notes)}</h1>`;
   html += bodyHtml(recipe, notes);
   if (recipe.children.length) {
