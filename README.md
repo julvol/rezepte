@@ -20,7 +20,7 @@ The recipes are written in markdown ([inhalt/](inhalt/)). From the same files:
 
 1. Edit the category file in [inhalt/](inhalt/) (`fleischgerichte.md`, `vegetarisch.md`, `desserts.md`, `sonstiges.md`). The order in the file is the order in the PDF and on the website. A new category is a new file, listed in [inhalt/rezepte.md](inhalt/rezepte.md).
 2. Raise the version in [inhalt/rezepte.md](inhalt/rezepte.md) (it is shown in the header of the website and the PDF).
-3. Run `node rezepte/tools/md2tex.mjs --pdf`. This writes `rezepte/build/rezepte.tex` and `rezepte/Rezepte.pdf` and needs `pdflatex` (MiKTeX or TeX Live). Without `--pdf`, only the tex file is written.
+3. Run `node tools/md2tex.mjs --pdf`. This writes `build/rezepte.tex` and `Rezepte.pdf` and needs `pdflatex` (MiKTeX or TeX Live). Without `--pdf`, only the tex file is written.
 4. Run `node --test` to check the markdown. The GitHub workflow runs it on every push, too.
 5. Commit the markdown and `Rezepte.pdf`. The tex file and all other LaTeX files are in `.gitignore`.
 
@@ -50,7 +50,7 @@ Das Rezept ist geeignet für 3-4 Personen.
   - `**bold**`.
   - `^[text]` makes a footnote.
   - `\-` marks a place where a long word may be hyphenated (e.g. `Granat\-apfel`).
-- **Photos:** one line per row of photos; photos on the same line are shown side by side. The width (`"180pt"`) is the width in the PDF. The photo files go into `rezepte/bilder/`. Photos that are not there are left out of the PDF (with a warning) and hidden on the website.
+- **Photos:** one line per row of photos; photos on the same line are shown side by side. The width (`"180pt"`) is the width in the PDF. The photo files go into `bilder/`. Photos that are not there are left out of the PDF (with a warning) and hidden on the website.
 - **Metadata:** optional lines directly below the heading (no empty line in between):
 
 | Line | Meaning |

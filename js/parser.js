@@ -1,4 +1,4 @@
-// Parser for the recipe markdown files in rezepte/inhalt/ (format: see rezepte/README.md).
+// Parser for the recipe markdown files in inhalt/ (format: see README.md).
 // Shared by the website (browser) and tools/md2tex.mjs (Node), so both always read the files the same way.
 
 const META_KEYS = ['Inhaltsverzeichnis', 'Markierung', 'Quelle', 'Quellenname', 'Spalten', 'Seitenumbruch', 'Zutatenspalten'];

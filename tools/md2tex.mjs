@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Turns the recipe markdown (rezepte/inhalt/*.md) into LaTeX (rezepte/build/rezepte.tex).
-// With --pdf it also runs pdflatex (three times, until the page numbers in the table of contents are settled) and copies the result to rezepte/Rezepte.pdf.
+// Turns the recipe markdown (inhalt/*.md) into LaTeX (build/rezepte.tex).
+// With --pdf it also runs pdflatex (three times, until the page numbers in the table of contents are settled) and copies the result to Rezepte.pdf.
 //
-//   node rezepte/tools/md2tex.mjs          -> rezepte/build/rezepte.tex
-//   node rezepte/tools/md2tex.mjs --pdf    -> rezepte/build/rezepte.tex + rezepte/Rezepte.pdf
+//   node tools/md2tex.mjs          -> build/rezepte.tex
+//   node tools/md2tex.mjs --pdf    -> build/rezepte.tex + Rezepte.pdf
 //
-// Photos are taken from rezepte/bilder/; photos that are not there are left out (with a warning).
+// Photos are taken from bilder/; photos that are not there are left out (with a warning).
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -136,7 +136,7 @@ function linksTex(categories, out) {
 export function documentTex(index, categories) {
   const out = [];
   out.push(
-    '% Generated from rezepte/inhalt/*.md by rezepte/tools/md2tex.mjs. Do not edit: change the markdown and run the script again.',
+    '% Generated from inhalt/*.md by tools/md2tex.mjs. Do not edit: change the markdown and run the script again.',
     '\\documentclass[a4paper]{article}',
     '',
     '\\usepackage[utf8]{inputenc}',
@@ -237,7 +237,7 @@ function main() {
   writeFileSync(texFile, documentTex(index, categories), 'utf8');
   const count = categories.reduce((n, c) => n + c.children.length, 0);
   console.log(`${texFile} written (${categories.length} categories, ${count} recipes).`);
-  if (missingImages.length) console.warn(`Photos not in rezepte/bilder/ (left out): ${missingImages.join(', ')}`);
+  if (missingImages.length) console.warn(`Photos not in bilder/ (left out): ${missingImages.join(', ')}`);
 
   if (process.argv.includes('--pdf')) {
     for (let run = 1; run <= 3; run++) {

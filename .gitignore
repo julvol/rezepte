@@ -1,0 +1,11 @@
+# Everything LaTeX (the generated rezepte.tex, aux, log, toc, ...) stays local.
+# Only the markdown (inhalt/) and the generated Rezepte.pdf are committed.
+build/
+*.tex
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk

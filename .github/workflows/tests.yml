@@ -1,0 +1,18 @@
+# Checks the recipe markdown with the parser of the website and the LaTeX script (tests/rezepte.test.mjs).
+# GitHub sends an email when a run fails.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test
