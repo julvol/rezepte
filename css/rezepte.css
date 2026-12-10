@@ -253,13 +253,22 @@ button {
 
 .trenner { text-align: center; margin: 0.9em 0 0.4em; letter-spacing: 0.05em; }
 
-.fussnoten { margin-top: 0.8em; font-size: 0.82rem; }
-.fussnoten::before { content: ''; display: block; width: min(30%, 14em); border-top: 0.5px solid #000; margin-bottom: 0.3em; }
+/* footer of a recipe page (footnotes and source): at the bottom of the screen if the recipe is shorter,
+   otherwise below it */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.seite { flex: 1 0 auto; width: 100%; }
+.seite:has(> .rezept > .rezept-inhalt) { display: flex; flex-direction: column; padding-bottom: 0.6rem; }
+.rezept:has(> .rezept-inhalt) { flex: 1 0 auto; display: flex; flex-direction: column; }
+.rezept-fuss { margin-top: auto; padding-top: 1.2em; }
+.rezept-fuss > :first-child { border-top: 0.5px solid #000; padding-top: 0.35em; }
+
+.fussnoten { font-size: 0.82rem; }
 .fussnoten p { margin: 0 0 0.2em; }
 
 sup { line-height: 0; }
 
-.quelle { font-size: 0.82rem; color: var(--grau); margin-top: 0.6em; overflow-wrap: anywhere; }
+.quelle { font-size: 0.82rem; color: var(--grau); overflow-wrap: anywhere; }
+.fussnoten + .quelle { margin-top: 0.4em; }
 .quelle a, .links a { font-family: 'LM Mono', monospace; text-decoration: none; overflow-wrap: anywhere; }
 .quelle a:hover, .links a:hover { text-decoration: underline; }
 
