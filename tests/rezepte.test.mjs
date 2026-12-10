@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadRecipes, documentTex, inlineTex } from "../tools/md2tex.mjs";
 import { parseCategory, slugify, tocName, COLUMN_BREAK } from "../js/parser.js";
+import { fold, queryWords, searchUnit, matchUnit, highlightParts } from "../js/search.js";
 
 const { index, categories } = loadRecipes();
 const recipes = categories.flatMap((c) => c.children);
@@ -78,4 +79,36 @@ test("parser: metadata, nested lists, footnotes, images", () => {
   assert.equal(inlineTex(r.blocks[4].items[0].text), "Rühren.\\footnote{Mit dem Schneebesen.}");
   assert.deepEqual(r.blocks[5].rows, [[{ src: "foto.jpg", width: "200pt" }, { src: "foto2.jpg", width: "200pt" }]]);
   assert.throws(() => parseCategory("# K\n\n## R\n\nQuelle: x\n", "x.md"), /directly below the heading/);
+});
+
+test("search: by name and ingredient, umlauts and case ignored, all words must match", () => {
+  const find = (q) => {
+    const words = queryWords(q);
+    return recipes.filter((r) => matchUnit(searchUnit(r), words)).map((r) => tocName(r));
+  };
+  assert.equal(fold("Käsespätzle Soße"), "kasespatzle sosse");
+  assert.ok(find("falafel").includes("Falafel"));
+  assert.ok(find("KASESPATZLE").includes("Käsespätzle"));
+  const zwiebel = find("zwiebel");
+  assert.ok(zwiebel.length >= 5, "onions are in many recipes");
+  const both = find("zwiebel knoblauch");
+  assert.ok(both.length > 0 && both.length < zwiebel.length);
+  for (const name of both) assert.ok(zwiebel.includes(name));
+  assert.deepEqual(find("xyzzy"), []);
+
+  const cat = parseCategory("# K\n## Grundrezepte\n### Pfannkuchenteig\n**Zutaten:**\n- 2 **Eier**^[groß]\n- (Spaltenumbruch)\n- für die Soße:\n    - 200 ml Sahne\n");
+  const parent = cat.children[0];
+  const sub = searchUnit(parent.children[0], parent);
+  assert.deepEqual(sub.ingredients.map((i) => i.text), ["2 Eier", "für die Soße:", "200 ml Sahne"]);
+  assert.deepEqual(matchUnit(sub, queryWords("grundrezepte")).ingredients, []);
+  assert.deepEqual(matchUnit(sub, queryWords("pfannkuchen sahne")).ingredients, ["200 ml Sahne"]);
+  assert.equal(matchUnit(sub, queryWords("sahne milch")), null);
+});
+
+test("search: highlighting maps folded matches back to the original text", () => {
+  const html = (t, q) => highlightParts(t, queryWords(q)).map((p) => (p.hit ? `[${p.text}]` : p.text)).join("");
+  assert.equal(html("Käsespätzle", "kase"), "[Käse]spätzle");
+  assert.equal(html("Weiße Soße", "sosse"), "Weiße [Soße]");
+  assert.equal(html("Tomate, Tomaten", "tomate"), "[Tomate], [Tomate]n");
+  assert.equal(html("Feta", ""), "Feta");
 });

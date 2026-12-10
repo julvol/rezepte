@@ -108,7 +108,22 @@ button {
 
 /* table of contents */
 
-.inhalt h2 { font-size: 1.3rem; margin: 0.3rem 0 0.3rem; }
+.inhalt-kopf { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.5em; row-gap: 0.2em; margin: 0.3rem 0; }
+.inhalt h2 { font-size: 1.3rem; margin: 0; }
+
+.suche {
+  font: inherit;
+  font-size: 0.9rem;
+  width: 17em;
+  max-width: 100%;
+  padding: 0.15em 0.45em;
+  border: 0.5px solid #999;
+  border-radius: 3px;
+}
+
+.toc mark { background: #fff0a0; color: inherit; }
+.toc .toc-treffer { display: block; text-indent: 0; padding-left: 0.6em; font-size: 0.85em; color: #555; }
+.toc .keine-treffer { padding-left: 0.6em; color: #777; font-style: italic; }
 
 .toc-spalten {
   display: grid;
@@ -242,6 +257,6 @@ sup { line-height: 0; }
 }
 
 @media print {
-  .kopf .blaettern-link, .schrift { display: none; }
+  .kopf .blaettern-link, .schrift, .suche { display: none; }
   .kopf { position: static; }
 }

@@ -8,7 +8,7 @@ Each item has a fixed number that stays the same when other items are added or r
 
 - [x] **#1 No next-recipe link on the start page:** the header navigation (‹ previous · Inhalt · next ›) is only shown on recipe pages and the links page; on the start page the arrow keys and swiping do nothing either.
 - [x] **#2 Table of contents in category columns:** one column per category on the start page (wrapping to fewer columns on narrow screens), "Links zu den Originalrezepten" at the end of the last column.
-- [ ] **#4 Search:** a search field above the table of contents that filters it while typing, by recipe name and optionally by ingredient (e.g. "Feta" shows every recipe with feta). Enter opens the first hit.
+- [x] **#4 Search:** a search field next to "Inhaltsverzeichnis" that filters the table of contents while typing, by recipe name and by ingredient (e.g. "zwiebel knoblauch": all words have to match; case and umlauts ignored). Recipes found by an ingredient show it below the name, highlighted; every category keeps its column ("keine Treffer"). Enter opens the first hit, Esc clears; the search stays when going to a recipe and back.
 
 ## Cooking
 

@@ -4,6 +4,7 @@
 import {
   parseIndex, parseCategory, tocName, plainText, sourceParts, inlineTokens, hasSeparator, slugify, COLUMN_BREAK,
 } from './parser.js';
+import { searchUnit, matchUnit, queryWords, highlightParts } from './search.js';
 
 const $ = (sel) => document.querySelector(sel);
 const seite = $('#seite');
@@ -29,7 +30,8 @@ async function loadAll() {
     cat.children.forEach((recipe) => {
       recipe.slug = unique(slugify(recipe.title));
       recipe.category = cat;
-      recipe.children.forEach((sub) => { sub.slug = slugify(sub.title); });
+      recipe.search = searchUnit(recipe);
+      recipe.children.forEach((sub) => { sub.slug = slugify(sub.title); sub.search = searchUnit(sub, recipe); });
       pages.push(recipe);
     });
   }
@@ -59,9 +61,13 @@ function sourceHtml(value) {
     .join(', ');
 }
 
-function tocLabel(node) {
+function marked(text, words) {
+  return highlightParts(text, words).map((p) => (p.hit ? `<mark>${esc(p.text)}</mark>` : esc(p.text))).join('');
+}
+
+function tocLabel(node, words = []) {
   const mark = node.meta.Markierung ? `<span class="markierung">${esc(node.meta.Markierung)}</span> ` : '';
-  return mark + esc(tocName(node));
+  return mark + marked(tocName(node), words);
 }
 
 // ---------- blocks ----------
@@ -122,17 +128,38 @@ function bodyHtml(node, notes) {
 
 // ---------- views ----------
 
+// the table of contents, filtered by the search words (all categories and links when there are none)
+function tocHtml(categories, words) {
+  const item = (cls, href, node, match) => {
+    const why = match && match.ingredients.length
+      ? `<span class="toc-treffer">${match.ingredients.slice(0, 3).map((t) => marked(t, words)).join(' · ')}</span>`
+      : '';
+    return `<li class="${cls}${match ? ' treffer' : ''}"><a href="#/${href}">${tocLabel(node, words)}${why}</a></li>`;
+  };
+  const columns = [];
+  categories.forEach((cat, i) => {
+    const items = [];
+    for (const r of cat.children) {
+      const own = matchUnit(r.search, words);
+      const subs = r.children.map((s) => [s, matchUnit(s.search, words)]).filter(([, m]) => m);
+      if (!own && !subs.length) continue;
+      items.push(item('toc-rez', r.slug, r, own));
+      for (const [s, m] of subs) items.push(item('toc-sub', `${r.slug}/${s.slug}`, s, m));
+    }
+    if (!words.length && i === categories.length - 1) {
+      items.push('<li class="toc-sec toc-links"><a href="#/links">Links zu den Originalrezepten</a></li>');
+    }
+    // every category keeps its column while searching, so the columns don't jump while typing
+    if (!items.length) items.push('<li class="keine-treffer">keine Treffer</li>');
+    columns.push(`<ul class="toc"><li class="toc-sec"><a href="#/${cat.children[0].slug}">${esc(tocName(cat))}</a></li>${items.join('')}</ul>`);
+  });
+  return columns.join('');
+}
+
+let searchQuery = ''; // kept while going to a recipe and back
+
 function homeHtml(data) {
   const { index, categories } = data;
-  const columns = categories.map((cat, i) => {
-    const items = [`<li class="toc-sec"><a href="#/${cat.children[0].slug}">${esc(tocName(cat))}</a></li>`];
-    for (const r of cat.children) {
-      items.push(`<li class="toc-rez"><a href="#/${r.slug}">${tocLabel(r)}</a></li>`);
-      for (const s of r.children) items.push(`<li class="toc-sub"><a href="#/${r.slug}/${s.slug}">${tocLabel(s)}</a></li>`);
-    }
-    if (i === categories.length - 1) items.push('<li class="toc-sec toc-links"><a href="#/links">Links zu den Originalrezepten</a></li>');
-    return `<ul class="toc">${items.join('')}</ul>`;
-  });
   return `
     <div class="titelblock">
       <hr>
@@ -144,9 +171,31 @@ function homeHtml(data) {
       <div class="pdf"><a href="Rezepte.pdf">Als PDF</a></div>
     </div>
     <section class="inhalt">
-      <h2>Inhaltsverzeichnis</h2>
-      <div class="toc-spalten">${columns.join('')}</div>
+      <div class="inhalt-kopf">
+        <h2>Inhaltsverzeichnis</h2>
+        <input type="search" id="suche" class="suche" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen"
+          autocomplete="off" spellcheck="false" value="${esc(searchQuery)}">
+      </div>
+      <div class="toc-spalten" id="toc">${tocHtml(categories, queryWords(searchQuery))}</div>
     </section>`;
+}
+
+function initSearch() {
+  const input = $('#suche');
+  const toc = $('#toc');
+  input.addEventListener('input', () => {
+    searchQuery = input.value;
+    toc.innerHTML = tocHtml(data.categories, queryWords(searchQuery));
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const first = toc.querySelector('.treffer a'); // not a recipe that is only listed for its sub-recipes
+      if (first) location.hash = first.getAttribute('href');
+    } else if (e.key === 'Escape' && input.value) {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+    }
+  });
 }
 
 function recipeHtml(recipe) {
@@ -240,6 +289,7 @@ function show() {
 
   if (!page) {
     seite.innerHTML = homeHtml(data);
+    initSearch();
     document.title = 'Rezepte';
   } else if (page.links) {
     seite.innerHTML = linksHtml(data);
