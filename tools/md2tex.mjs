@@ -16,8 +16,8 @@ import {
 } from '../js/parser.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const INHALT = join(ROOT, 'inhalt');
-const BILDER = join(ROOT, 'bilder');
+const CONTENT_DIR = join(ROOT, 'inhalt');
+const PHOTO_DIR = join(ROOT, 'bilder');
 const BUILD = join(ROOT, 'build');
 
 // ---------- inline text ----------
@@ -85,7 +85,7 @@ function bodyTex(node, out) {
     } else if (b.type === 'images') {
       const rows = b.rows
         .map((row) => row.filter((img) => {
-          if (existsSync(join(BILDER, img.src))) return true;
+          if (existsSync(join(PHOTO_DIR, img.src))) return true;
           missingImages.push(img.src);
           return false;
         }))
@@ -225,8 +225,8 @@ export function documentTex(index, categories) {
 }
 
 export function loadRecipes() {
-  const index = parseIndex(readFileSync(join(INHALT, 'rezepte.md'), 'utf8'));
-  const categories = index.files.map((f) => parseCategory(readFileSync(join(INHALT, f), 'utf8'), f));
+  const index = parseIndex(readFileSync(join(CONTENT_DIR, 'rezepte.md'), 'utf8'));
+  const categories = index.files.map((f) => parseCategory(readFileSync(join(CONTENT_DIR, f), 'utf8'), f));
   return { index, categories };
 }
 

@@ -27,38 +27,38 @@
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
-    <header class="kopf">
-      <div class="kopf-seite kopf-links">
-        <a class="kopf-titel" href="#/"
+    <header class="header">
+      <div class="header-side header-left">
+        <a class="header-title" href="#/"
           ><b>Rezepte</b> – <span id="version"></span
         ></a>
-        <a id="zurueck" class="blaettern-link" href="#/" hidden
+        <a id="prev" class="nav-link" href="#/" hidden
           >‹ <span></span
         ></a>
       </div>
-      <a id="inhalt" class="blaettern-link" href="#/" hidden>Inhalt</a>
-      <div class="kopf-seite kopf-rechts-seite">
-        <a id="weiter" class="blaettern-link" href="#/" hidden
+      <a id="contents" class="nav-link" href="#/" hidden>Inhalt</a>
+      <div class="header-side header-right">
+        <a id="next" class="nav-link" href="#/" hidden
           ><span></span> ›</a
         >
-        <span class="kopf-rechts">
-          <span class="schrift" role="group" aria-label="Schriftgröße">
-            <button type="button" id="kleiner" title="Schrift kleiner">
+        <span class="header-tools">
+          <span class="font-size" role="group" aria-label="Schriftgröße">
+            <button type="button" id="smaller" title="Schrift kleiner">
               A−
             </button>
             <button type="button" id="normal" title="Schriftgröße zurücksetzen">
               A
             </button>
-            <button type="button" id="groesser" title="Schrift größer">
+            <button type="button" id="larger" title="Schrift größer">
               A+
             </button>
           </span>
-          <span id="autor"></span>
+          <span id="author"></span>
         </span>
       </div>
     </header>
-    <main id="seite" class="seite" tabindex="-1">
-      <p class="laden">Rezepte werden geladen …</p>
+    <main id="page" class="page" tabindex="-1">
+      <p class="loading">Rezepte werden geladen …</p>
     </main>
   </body>
 </html>
