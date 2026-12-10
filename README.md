@@ -66,3 +66,7 @@ Das Rezept ist geeignet für 3-4 Personen.
 ## Fonts
 
 The website uses Latin Modern (the font of the PDF), subset to Latin characters ([fonts/](fonts/)). It is distributed under the [GUST Font License](https://www.gust.org.pl/projects/e-foundry/licenses).
+
+## License
+
+The code (`index.html`, `css/`, `js/`, `tools/`, `tests/`) is under the [MIT License](LICENSE). The recipes, photos and the PDF (`inhalt/`, `bilder/`, `Rezepte.pdf`) are not: all rights reserved, and recipes adapted from the sources named in them remain with their authors.
