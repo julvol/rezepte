@@ -228,7 +228,6 @@ function homeHtml(data) {
       <hr>
       <div class="author">${esc(index.author)}</div>
       <hr>
-      <div class="pdf"><a href="Rezepte.pdf">Als PDF</a></div>
     </div>
     <section class="contents">
       <div class="contents-header">
@@ -245,8 +244,18 @@ function homeHtml(data) {
         </div>
       </div>
       <div class="toc-columns" id="toc">${tocHtml(categories, queryWords(searchQuery))}</div>
-    </section>`;
+    </section>
+    <footer class="site-footer">
+      <div class="site-footer-row">
+        <small>&copy; 2026 julvol</small>
+        <small><a href="Rezepte.pdf">${LINK_ICON}PDF</a> &middot; <a href="https://github.com/julvol/rezepte" target="_blank" rel="noopener">${LINK_ICON}GitHub</a></small>
+      </div>
+    </footer>`;
 }
+
+// arrow out of a square in front of the footer links (as in discgolfstats)
+const LINK_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3l-10 10M18 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>';
 
 function initSearch() {
   const box = $("#search-box");

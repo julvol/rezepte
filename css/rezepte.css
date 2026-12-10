@@ -104,7 +104,6 @@ button {
 .title-block .title { font-size: 1.7rem; font-weight: bold; margin: 0.3rem 0 0; }
 .title-block .version { font-size: 0.85rem; margin-bottom: 0.3rem; }
 .title-block .author { font-size: 1.3rem; margin: 0.2rem 0 0.25rem; }
-.title-block .pdf { font-size: 0.85rem; margin-top: 0.25rem; }
 
 /* table of contents */
 
@@ -301,6 +300,24 @@ body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100
 .recipe-footer { margin-top: auto; padding-top: 1.2em; }
 .recipe-footer > :first-child { border-top: 0.5px solid #000; padding-top: 0.35em; }
 
+/* footer of the start page (as in discgolfstats): copyright left, links right */
+.page:has(> .site-footer) { display: flex; flex-direction: column; padding-bottom: 0.6rem; }
+.site-footer { margin-top: auto; padding-top: 1.5em; }
+.site-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2em 1em;
+  border-top: 0.5px solid #000;
+  padding-top: 0.35em;
+  font-size: 0.85rem;
+  color: var(--grey);
+}
+.site-footer small { font-size: inherit; }
+.site-footer a { text-decoration: none; white-space: nowrap; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer svg { width: 0.8em; height: 0.8em; margin-right: 0.3em; vertical-align: -0.02em; }
+
 .footnotes { font-size: 0.82rem; }
 .footnotes p { margin: 0 0 0.2em; }
 
@@ -333,6 +350,7 @@ sup { line-height: 0; }
   .header #contents { grid-area: 2 / 2; }
   .header #next { grid-area: 2 / 3; justify-self: end; }
   #author { display: none; }
+  .site-footer-row { flex-direction: column; align-items: center; }
 }
 
 @media print {
