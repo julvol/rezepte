@@ -10,15 +10,15 @@
   --margin: clamp(12px, 3vw, 40px);
   /* colors (light; the dark ones are below) */
   --bg: #fff;
-  --fg: #000;
-  --rule: #000;
+  --fg: #262626;
+  --rule: #555;
   --hover: #eee;
   --button-border: #999;
   --disabled: #999;
   --disabled-border: #ccc;
-  --icon: #444;
-  --grey: #555;
-  --muted: #777;
+  --icon: #555;
+  --grey: #666;
+  --muted: #808080;
   --red: #f00;
   --yellow: #ff0;
   --mark: #fff0a0;
@@ -32,23 +32,23 @@
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #1c1c1c;
-    --fg: #e4e4e4;
-    --rule: #8a8a8a;
-    --hover: #333;
-    --button-border: #6a6a6a;
-    --disabled: #666;
-    --disabled-border: #444;
-    --icon: #ccc;
-    --grey: #aaa;
-    --muted: #8c8c8c;
-    --red: #ff5a50;
-    --yellow: #3d3600;
-    --mark: #6a5800;
-    --target: #4a4310;
-    --error: #ff6b6b;
+    --bg: #262626;
+    --fg: #c9c9c9;
+    --rule: #5e5e5e;
+    --hover: #363636;
+    --button-border: #5a5a5a;
+    --disabled: #5f5f5f;
+    --disabled-border: #404040;
+    --icon: #a8a8a8;
+    --grey: #929292;
+    --muted: #7a7a7a;
+    --red: #e0645c;
+    --yellow: #3b3619;
+    --mark: #5a4d14;
+    --target: #433d1c;
+    --error: #e46a64;
     /* photos a little darker, so they don't glare; full brightness when opened full screen */
-    --photo-filter: brightness(0.88);
+    --photo-filter: brightness(0.85);
   }
 }
 
