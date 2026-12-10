@@ -107,9 +107,14 @@ button {
 
 .inhalt h2 { font-size: 1.3rem; margin: 0.3rem 0 0.3rem; }
 
+.toc-spalten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+  gap: 1em 2em;
+  align-items: start;
+}
+
 .toc {
-  columns: 4 14em;
-  column-gap: 2em;
   font-size: 0.9rem;
   margin: 0;
   padding: 0;
@@ -119,6 +124,7 @@ button {
 .toc li { break-inside: avoid; }
 .toc .toc-sec { font-weight: bold; margin-top: 0.5em; break-after: avoid; }
 .toc .toc-sec:first-child { margin-top: 0; }
+.toc .toc-links { margin-top: 1.2em; }
 .toc .toc-rez { padding-left: 1.2em; text-indent: -0.6em; }
 .toc .toc-sub { padding-left: 2.2em; font-size: 0.92em; }
 .toc a { text-decoration: none; display: block; padding: 0.02em 0; }

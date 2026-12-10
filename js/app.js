@@ -125,15 +125,15 @@ function bodyHtml(node, notes) {
 
 function homeHtml(data) {
   const { index, categories } = data;
-  const toc = [];
-  for (const cat of categories) {
-    toc.push(`<li class="toc-sec"><a href="#/${cat.children[0].slug}">${esc(tocName(cat))}</a></li>`);
+  const columns = categories.map((cat, i) => {
+    const items = [`<li class="toc-sec"><a href="#/${cat.children[0].slug}">${esc(tocName(cat))}</a></li>`];
     for (const r of cat.children) {
-      toc.push(`<li class="toc-rez"><a href="#/${r.slug}">${tocLabel(r)}</a></li>`);
-      for (const s of r.children) toc.push(`<li class="toc-sub"><a href="#/${r.slug}/${s.slug}">${tocLabel(s)}</a></li>`);
+      items.push(`<li class="toc-rez"><a href="#/${r.slug}">${tocLabel(r)}</a></li>`);
+      for (const s of r.children) items.push(`<li class="toc-sub"><a href="#/${r.slug}/${s.slug}">${tocLabel(s)}</a></li>`);
     }
-  }
-  toc.push('<li class="toc-sec"><a href="#/links">Links zu den Originalrezepten</a></li>');
+    if (i === categories.length - 1) items.push('<li class="toc-sec toc-links"><a href="#/links">Links zu den Originalrezepten</a></li>');
+    return `<ul class="toc">${items.join('')}</ul>`;
+  });
   return `
     <div class="titelblock">
       <hr>
@@ -146,7 +146,7 @@ function homeHtml(data) {
     </div>
     <section class="inhalt">
       <h2>Inhaltsverzeichnis</h2>
-      <ul class="toc">${toc.join('')}</ul>
+      <div class="toc-spalten">${columns.join('')}</div>
     </section>`;
 }
 
@@ -238,7 +238,7 @@ function show() {
   const pos = data.pages.findIndex((p) => p.slug === slug);
   const page = data.pages[pos];
   const prev = pos > 0 ? data.pages[pos - 1] : (page ? { slug: '' } : null);
-  const next = page ? data.pages[pos + 1] : data.pages[0];
+  const next = page ? data.pages[pos + 1] : null;
 
   if (!page) {
     seite.innerHTML = homeHtml(data);
