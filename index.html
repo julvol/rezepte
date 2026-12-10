@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rezepte</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="fonts/lmroman10-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/lmroman10-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/rezepte.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <a class="kopf-titel" href="#/"><b>Rezepte</b> – <span id="version"></span></a>
+    <nav class="blaettern" aria-label="Blättern">
+      <a id="zurueck" class="blaettern-link" href="#/" hidden>‹ <span></span></a>
+      <a id="inhalt" class="blaettern-link" href="#/" hidden>Inhalt</a>
+      <a id="weiter" class="blaettern-link" href="#/" hidden><span></span> ›</a>
+    </nav>
+    <span class="kopf-rechts">
+      <span class="schrift" role="group" aria-label="Schriftgröße">
+        <button type="button" id="kleiner" title="Schrift kleiner">A−</button>
+        <button type="button" id="groesser" title="Schrift größer">A+</button>
+      </span>
+      <span id="autor"></span>
+    </span>
+  </header>
+  <main id="seite" class="seite" tabindex="-1">
+    <p class="laden">Rezepte werden geladen …</p>
+  </main>
+</body>
+</html>

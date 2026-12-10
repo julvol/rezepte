@@ -1,0 +1,347 @@
+// Website for the recipes: reads the markdown in inhalt/ and shows one recipe per view (#/slug),
+// with the table of contents as start view (#/) and the links to the original recipes (#/links).
+
+import {
+  parseIndex, parseCategory, tocName, plainText, sourceParts, inlineTokens, hasSeparator, slugify, COLUMN_BREAK,
+} from './parser.js';
+
+const $ = (sel) => document.querySelector(sel);
+const seite = $('#seite');
+
+// ---------- data ----------
+
+async function fetchText(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`${path}: ${res.status} ${res.statusText}`);
+  return res.text();
+}
+
+async function loadAll() {
+  const index = parseIndex(await fetchText('inhalt/rezepte.md'));
+  const texts = await Promise.all(index.files.map((f) => fetchText(`inhalt/${f}`)));
+  const categories = texts.map((t, i) => parseCategory(t, index.files[i]));
+  // pages in order (recipes, then the links page), with unique slugs
+  const pages = [];
+  const used = new Set();
+  const unique = (s) => { let u = s; let n = 2; while (used.has(u)) u = `${s}-${n++}`; used.add(u); return u; };
+  used.add('links');
+  for (const cat of categories) {
+    cat.children.forEach((recipe, ri) => {
+      recipe.slug = unique(slugify(recipe.title));
+      recipe.category = cat;
+      recipe.firstInCategory = ri === 0;
+      recipe.children.forEach((sub) => { sub.slug = slugify(sub.title); });
+      pages.push(recipe);
+    });
+  }
+  pages.push({ slug: 'links', links: true, title: 'Links zu den Originalrezepten' });
+  return { index, categories, pages };
+}
+
+// ---------- inline text ----------
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function inlineHtml(s, notes) {
+  return inlineTokens(s).map((t) => {
+    if (t.type === 'bold') return `<b>${inlineHtml(t.text, notes)}</b>`;
+    if (t.type === 'shy') return '&shy;';
+    if (t.type === 'footnote') {
+      notes.push(inlineHtml(t.text, notes));
+      return `<sup>${notes.length}</sup>`;
+    }
+    return esc(t.text);
+  }).join('');
+}
+
+function sourceHtml(value) {
+  return sourceParts(value)
+    .map((p) => (p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a>` : esc(p.text)))
+    .join(', ');
+}
+
+function tocLabel(node) {
+  const mark = node.meta.Markierung ? `<span class="markierung">${esc(node.meta.Markierung)}</span> ` : '';
+  return mark + esc(tocName(node));
+}
+
+// ---------- blocks ----------
+
+function listHtml(list, notes) {
+  const tag = list.ordered ? 'ol' : 'ul';
+  const items = list.items
+    .filter((it) => it.text !== COLUMN_BREAK) // only a layout hint for the PDF
+    .map((it) => `<li>${inlineHtml(it.text, notes)}${it.list ? listHtml(it.list, notes) : ''}</li>`);
+  return `<${tag}>${items.join('')}</${tag}>`;
+}
+
+function blockHtml(b, notes) {
+  if (b.type === 'para') return `<p>${inlineHtml(b.text, notes)}</p>`;
+  if (b.type === 'label') return `<p class="label">${inlineHtml(b.text, notes)}</p>`;
+  if (b.type === 'list') return listHtml(b, notes);
+  if (b.type === 'images') {
+    const rows = b.rows.map((row) => `<div class="reihe">${row.map((img) => (
+      `<img src="bilder/${encodeURI(img.src)}" alt="" loading="lazy" style="width:${imgWidth(img.width)}">`
+    )).join('')}</div>`);
+    return `<div class="bilder">${rows.join('')}</div>`;
+  }
+  return '';
+}
+
+// "180pt" in the PDF (text width 17cm ≈ 482pt) -> share of the page width
+function imgWidth(w) {
+  const pt = parseFloat(w) || 250;
+  return `${Math.min(100, Math.round((pt / 482) * 100 * 0.75))}%`;
+}
+
+/**
+ * Splits a recipe body into: introduction (text before the first label), groups (a label like "Zutaten:"
+ * with the lists and text below it) and photos.
+ */
+function splitBody(blocks) {
+  const intro = [];
+  const groups = [];
+  const images = [];
+  for (const b of blocks) {
+    if (b.type === 'images') images.push(b);
+    else if (b.type === 'label') groups.push([b]);
+    else if (groups.length) groups[groups.length - 1].push(b);
+    else intro.push(b);
+  }
+  return { intro, groups, images };
+}
+
+function bodyHtml(node, notes) {
+  const { intro, groups, images } = splitBody(node.blocks);
+  let html = intro.map((b) => blockHtml(b, notes).replace('<p>', '<p class="einleitung">')).join('');
+  if (groups.length) {
+    html += `<div class="koerper">${groups.map((g) => `<div class="gruppe">${g.map((b) => blockHtml(b, notes)).join('')}</div>`).join('')}</div>`;
+  }
+  html += images.map((b) => blockHtml(b, notes)).join('');
+  return html;
+}
+
+// ---------- views ----------
+
+function homeHtml(data) {
+  const { index, categories } = data;
+  const toc = [];
+  for (const cat of categories) {
+    toc.push(`<li class="toc-sec"><a href="#/${cat.children[0].slug}">${esc(tocName(cat))}</a></li>`);
+    for (const r of cat.children) {
+      toc.push(`<li class="toc-rez"><a href="#/${r.slug}">${tocLabel(r)}</a></li>`);
+      for (const s of r.children) toc.push(`<li class="toc-sub"><a href="#/${r.slug}/${s.slug}">${tocLabel(s)}</a></li>`);
+    }
+  }
+  toc.push('<li class="toc-sec"><a href="#/links">Links zu den Originalrezepten</a></li>');
+  return `
+    <div class="titelblock">
+      <hr>
+      <div class="titel">${esc(index.title)}</div>
+      <div class="version">${esc(index.version)}</div>
+      <hr>
+      <div class="autor">${esc(index.author)}</div>
+      <hr>
+      <div class="pdf"><a href="Rezepte.pdf">Als PDF</a></div>
+    </div>
+    <section class="inhalt">
+      <h2>Inhaltsverzeichnis</h2>
+      <ul class="toc">${toc.join('')}</ul>
+    </section>`;
+}
+
+function recipeHtml(recipe) {
+  const notes = [];
+  let html = '';
+  if (recipe.firstInCategory) html += `<div class="sektion">${inlineHtml(recipe.category.title, notes)}</div>`;
+  html += `<h1>${inlineHtml(recipe.title, notes)}</h1>`;
+  html += bodyHtml(recipe, notes);
+  if (recipe.children.length) {
+    html += `<div class="unterrezepte">${recipe.children.map((s) => (
+      `<section class="unterrezept" id="u-${s.slug}"><h2>${inlineHtml(s.title, notes)}</h2>${bodyHtml(s, notes)}${
+        s.meta.Quelle ? `<div class="quelle">Quelle: ${sourceHtml(s.meta.Quelle)}</div>` : ''}</section>`
+    )).join('')}</div>`;
+  }
+  if (hasSeparator(recipe)) html += '<div class="trenner">Ξ · Ξ · Ξ</div>';
+  const source = recipe.meta.Quelle || recipe.category.meta.Quelle;
+  if (source) html += `<div class="quelle">Quelle: ${sourceHtml(source)}</div>`;
+  if (notes.length) html += `<div class="fussnoten">${notes.map((n, i) => `<p><sup>${i + 1}</sup> ${n}</p>`).join('')}</div>`;
+  return `<article class="rezept">${html}</article>`;
+}
+
+/** Same list as the last page of the PDF (see linksTex in tools/md2tex.mjs). */
+function linksHtml(data) {
+  const item = (n, slug) => `<li><a class="name" href="#/${slug}">${esc(n.meta.Quellenname || tocName(n))}</a>: ${sourceHtml(n.meta.Quelle)}</li>`;
+  const out = [];
+  for (const cat of data.categories) {
+    const withSource = cat.children.flatMap((r) => [[r, r.slug], ...r.children.map((s) => [s, `${r.slug}/${s.slug}`])])
+      .filter(([n]) => n.meta.Quelle);
+    if (cat.meta.Quelle) {
+      out.push(`<li>${esc(cat.meta.Quellenname || tocName(cat))}: ${sourceHtml(cat.meta.Quelle)}${withSource.length
+        ? ` bis auf<ul>${withSource.map(([n, s]) => item(n, s)).join('')}</ul>` : ''}</li>`);
+    } else {
+      out.push(...withSource.map(([n, s]) => item(n, s)));
+    }
+  }
+  return `<article class="rezept links"><div class="sektion">Links zu den Originalrezepten</div><ul>${out.join('')}</ul></article>`;
+}
+
+// ---------- compact layout ----------
+
+/**
+ * Tries a few arrangements of "Zutaten" and "Zubereitung" and keeps the lowest one, so as little as possible
+ * has to be scrolled: one below the other (as in the PDF, the ingredients optionally in 2-3 columns) or side by
+ * side with different widths. Depends on the recipe: many ingredients and few steps fit differently than
+ * few ingredients and many steps.
+ */
+function arrange(root) {
+  for (const body of root.querySelectorAll('.koerper')) {
+    const groups = body.children.length;
+    const width = body.clientWidth;
+    const candidates = [{ cls: [] }];
+    // ingredients in columns only for longer lists (a few short lines look lost in 3 columns)
+    const lines = body.firstElementChild.querySelectorAll('li').length;
+    if (width > 560 && lines >= 8) candidates.push({ cls: ['zutaten-2'] });
+    if (width > 1000 && lines >= 14) candidates.push({ cls: ['zutaten-3'] });
+    if (groups === 2) {
+      for (const f of [0.28, 0.34, 0.4, 0.46, 0.52]) {
+        if (f * width >= 210 && (1 - f) * width >= 300) candidates.push({ cls: ['neben'], frac: f });
+      }
+    }
+    let best = null;
+    for (const c of candidates) {
+      body.className = ['koerper', ...c.cls].join(' ');
+      body.style.setProperty('--zutaten', c.frac ? `${c.frac * 100}%` : '');
+      c.height = body.getBoundingClientRect().height;
+      // prefer the PDF arrangement (earlier candidates) unless another one saves noticeably
+      if (!best || c.height < best.height * 0.97) best = c;
+    }
+    body.className = ['koerper', ...best.cls].join(' ');
+    body.style.setProperty('--zutaten', best.frac ? `${best.frac * 100}%` : '');
+  }
+}
+
+// ---------- navigation ----------
+
+let data = null;
+
+function setNav(id, page, text) {
+  const a = $(id);
+  a.hidden = !page;
+  if (!page) return;
+  a.href = `#/${page.slug === '' ? '' : page.slug}`;
+  if (text !== undefined) a.querySelector('span').textContent = text;
+}
+
+function show() {
+  const [slug = '', sub = ''] = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
+  const pos = data.pages.findIndex((p) => p.slug === slug);
+  const page = data.pages[pos];
+  const prev = pos > 0 ? data.pages[pos - 1] : (page ? { slug: '' } : null);
+  const next = page ? data.pages[pos + 1] : data.pages[0];
+
+  if (!page) {
+    seite.innerHTML = homeHtml(data);
+    document.title = 'Rezepte';
+  } else if (page.links) {
+    seite.innerHTML = linksHtml(data);
+    document.title = `${page.title} – Rezepte`;
+  } else {
+    seite.innerHTML = recipeHtml(page);
+    document.title = `${plainText(page.title)} – Rezepte`;
+    for (const img of seite.querySelectorAll('.bilder img')) {
+      img.addEventListener('error', () => {
+        const row = img.parentElement;
+        img.remove();
+        if (!row.children.length) row.remove();
+      });
+    }
+    arrange(seite);
+  }
+  setNav('#zurueck', prev, prev && (prev.slug === '' ? 'Inhalt' : plainText(prev.title)));
+  setNav('#weiter', next, next && plainText(next.title));
+  $('#inhalt').hidden = !page || prev.slug === '';
+
+  const target = sub && document.getElementById(`u-${sub}`);
+  if (target) target.scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
+  seite.focus({ preventScroll: true });
+  wakeLock(!!page && !page.links);
+}
+
+// keep the screen on while a recipe is open (while cooking)
+let lock = null;
+let wantLock = false;
+async function wakeLock(on) {
+  wantLock = on;
+  try {
+    if (on && !lock && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', () => { lock = null; });
+    } else if (!on && lock) {
+      await lock.release();
+      lock = null;
+    }
+  } catch { /* not allowed (e.g. battery saver): the screen just turns off as usual */ }
+}
+document.addEventListener('visibilitychange', () => { if (wantLock) wakeLock(true); });
+
+function go(id) {
+  const a = $(id);
+  if (!a.hidden) location.hash = a.getAttribute('href');
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea')) return;
+  if (e.key === 'ArrowLeft') go('#zurueck');
+  else if (e.key === 'ArrowRight') go('#weiter');
+});
+
+// swipe left / right to turn the page
+let touch = null;
+document.addEventListener('touchstart', (e) => {
+  touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
+}, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.x;
+  const dy = e.changedTouches[0].clientY - touch.y;
+  if (Date.now() - touch.t < 600 && Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? '#weiter' : '#zurueck');
+  touch = null;
+}, { passive: true });
+
+// font size
+const SIZES = [14, 15, 16, 17, 18, 20, 22, 24];
+function setSize(px) {
+  document.documentElement.style.setProperty('--schrift', `${px}px`);
+  localStorage.setItem('rezepte-schrift', String(px));
+  if (data) arrange(seite);
+}
+function stepSize(dir) {
+  const cur = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const i = SIZES.findIndex((s) => s >= cur);
+  setSize(SIZES[Math.max(0, Math.min(SIZES.length - 1, (i < 0 ? SIZES.length - 1 : i) + dir))]);
+}
+$('#kleiner').addEventListener('click', () => stepSize(-1));
+$('#groesser').addEventListener('click', () => stepSize(1));
+const saved = parseFloat(localStorage.getItem('rezepte-schrift'));
+if (SIZES.includes(saved)) document.documentElement.style.setProperty('--schrift', `${saved}px`);
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => data && arrange(seite), 150);
+});
+
+// ---------- start ----------
+
+try {
+  data = await loadAll();
+  $('#version').textContent = data.index.version;
+  $('#autor').textContent = data.index.author;
+  await document.fonts.ready;
+  window.addEventListener('hashchange', show);
+  show();
+} catch (e) {
+  seite.innerHTML = `<p class="fehler">Die Rezepte konnten nicht geladen werden.\n${esc(String(e.message || e))}</p>`;
+}

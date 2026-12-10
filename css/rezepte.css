@@ -1,0 +1,229 @@
+/* Rezepte: looks like the LaTeX PDF (Latin Modern, same headings, lists and separators), but compact for a tablet. */
+
+@font-face { font-family: 'LM Roman'; src: url('../fonts/lmroman10-regular.woff') format('woff'); font-weight: normal; font-display: swap; }
+@font-face { font-family: 'LM Roman'; src: url('../fonts/lmroman10-bold.woff') format('woff'); font-weight: bold; font-display: swap; }
+@font-face { font-family: 'LM Roman Caps'; src: url('../fonts/lmromancaps10-regular.woff') format('woff'); font-display: swap; }
+@font-face { font-family: 'LM Mono'; src: url('../fonts/lmmono10-regular.woff') format('woff'); font-display: swap; }
+
+:root {
+  --schrift: 17px;
+  --rand: clamp(12px, 3vw, 40px);
+  --rot: #f00;
+  --gelb: #ff0;
+  --grau: #555;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: var(--schrift); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'LM Roman', 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
+  line-height: 1.32;
+  color: #000;
+  background: #fff;
+}
+
+a { color: inherit; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- header (like \fancyhead) ---------- */
+
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 1em;
+  padding: 0.45rem var(--rand) 0.3rem;
+  background: #fff;
+  border-bottom: 0.5px solid #000;
+  font-size: 0.85rem;
+}
+
+.kopf-titel { text-decoration: none; white-space: nowrap; }
+
+.blaettern {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 1.4em;
+  min-width: 0;
+}
+
+.blaettern-link {
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 34%;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+.blaettern-link:hover, .blaettern-link:focus-visible { background: #eee; }
+
+.kopf-rechts { display: flex; gap: 1em; align-items: baseline; white-space: nowrap; }
+
+.schrift button {
+  border: 0.5px solid #999;
+  background: #fff;
+  border-radius: 3px;
+  padding: 0 0.35em;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.schrift button + button { margin-left: 0.25em; }
+
+/* ---------- page ---------- */
+
+.seite {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.6rem var(--rand) 2.5rem;
+  outline: none;
+}
+
+.laden, .fehler { color: var(--grau); }
+.fehler { color: #b00; white-space: pre-wrap; }
+
+/* title page (like \maketitle block of the PDF) */
+
+.titelblock { text-align: center; margin: 0.2rem 0 0.4rem; }
+.titelblock hr { border: 0; border-top: 0.5px solid #000; margin: 0; }
+.titelblock .titel { font-size: 1.7rem; font-weight: bold; margin: 0.3rem 0 0; }
+.titelblock .version { font-size: 0.85rem; margin-bottom: 0.3rem; }
+.titelblock .autor { font-size: 1.3rem; margin: 0.2rem 0 0.25rem; }
+.titelblock .pdf { font-size: 0.85rem; margin-top: 0.25rem; }
+
+/* table of contents */
+
+.inhalt h2 { font-size: 1.3rem; margin: 0.3rem 0 0.3rem; }
+
+.toc {
+  columns: 4 14em;
+  column-gap: 2em;
+  font-size: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li { break-inside: avoid; }
+.toc .toc-sec { font-weight: bold; margin-top: 0.5em; break-after: avoid; }
+.toc .toc-sec:first-child { margin-top: 0; }
+.toc .toc-rez { padding-left: 1.2em; text-indent: -0.6em; }
+.toc .toc-sub { padding-left: 2.2em; font-size: 0.92em; }
+.toc a { text-decoration: none; display: block; padding: 0.02em 0; }
+.toc a:hover { text-decoration: underline; }
+.markierung { color: var(--rot); font-weight: bold; }
+
+/* ---------- recipe ---------- */
+
+.sektion {
+  /* \section*{\fcolorbox{red}{yellow}{\textsc{\textcolor{red}{...}}}} */
+  display: inline-block;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.05em 0.25em 0;
+  font-family: 'LM Roman Caps', 'LM Roman', serif;
+  font-variant: small-caps;
+  font-weight: normal;
+  font-size: 1.44rem;
+  color: var(--rot);
+  background: var(--gelb);
+  border: 1px solid var(--rot);
+}
+
+.rezept h1 { font-size: 1.44rem; margin: 0.5rem 0 0.35rem; line-height: 1.2; }
+.rezept h2 { font-size: 1.1rem; margin: 0 0 0.3rem; }
+
+.rezept p { margin: 0 0 0.6em; }
+
+.label { font-weight: bold; margin: 0 0 0.25em; }
+
+.koerper { display: block; }
+.koerper > .gruppe + .gruppe { margin-top: 0.7em; }
+
+.koerper.neben {
+  display: grid;
+  grid-template-columns: var(--zutaten, 40%) 1fr;
+  column-gap: 2.2em;
+  align-items: start;
+}
+
+.koerper.neben > .gruppe + .gruppe { margin-top: 0; }
+
+.koerper.zutaten-2 > .gruppe:first-child > ul,
+.koerper.zutaten-2 > .gruppe:first-child > ol { columns: 2; column-gap: 2.2em; }
+.koerper.zutaten-3 > .gruppe:first-child > ul,
+.koerper.zutaten-3 > .gruppe:first-child > ol { columns: 3; column-gap: 2em; }
+
+/* lists like itemize / enumerate */
+
+.rezept ul, .rezept ol { margin: 0 0 0.5em; padding-left: 1.6em; }
+.rezept ul ul, .rezept ul ol, .rezept ol ul, .rezept ol ol { margin: 0.12em 0 0.1em; }
+.rezept li { margin: 0 0 0.18em; break-inside: avoid; }
+.rezept li > ul > li, .rezept li > ol > li { margin-bottom: 0.08em; }
+.rezept ul { list-style: none; }
+.rezept ul > li::before { content: '•'; display: inline-block; width: 1.6em; margin-left: -1.6em; text-align: center; }
+.rezept ul ul > li::before { content: '–'; font-weight: bold; }
+.rezept ul ul ul > li::before { content: '∗'; }
+.rezept ol { list-style: decimal; }
+.rezept ol ::marker { font-variant-numeric: normal; }
+.rezept ol ol { list-style: lower-alpha; }
+/* justified like LaTeX, but only running text (steps, paragraphs), not the short ingredient lines */
+.rezept ol > li,
+.rezept .gruppe > p:not(.label),
+.unterrezept p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* sub-recipes (Grundrezepte) */
+
+.unterrezepte { columns: 3 16em; column-gap: 2.5em; }
+.unterrezept { break-inside: avoid; margin-bottom: 0.9em; }
+.unterrezept:target h2, .unterrezept.ziel h2 { background: #ffffb0; }
+
+/* photos */
+
+.bilder { text-align: center; margin: 0.8em 0 0; }
+.bilder .reihe { display: flex; justify-content: center; gap: 0.6em; flex-wrap: wrap; }
+.bilder .reihe + .reihe { margin-top: 0.6em; }
+.bilder img { max-width: 100%; max-height: 55vh; height: auto; object-fit: contain; }
+
+.trenner { text-align: center; margin: 0.9em 0 0.4em; letter-spacing: 0.05em; }
+
+.fussnoten { margin-top: 0.8em; font-size: 0.82rem; }
+.fussnoten::before { content: ''; display: block; width: min(30%, 14em); border-top: 0.5px solid #000; margin-bottom: 0.3em; }
+.fussnoten p { margin: 0 0 0.2em; }
+
+sup { line-height: 0; }
+
+.quelle { font-size: 0.82rem; color: var(--grau); margin-top: 0.6em; overflow-wrap: anywhere; }
+.quelle a, .links a { font-family: 'LM Mono', monospace; text-decoration: none; overflow-wrap: anywhere; }
+.quelle a:hover, .links a:hover { text-decoration: underline; }
+
+/* links page */
+
+.links ul { padding-left: 1.6em; }
+.links li { margin-bottom: 0.25em; }
+
+@media (max-width: 640px) {
+  :root { --schrift: 16px; }
+  .kopf { flex-wrap: wrap; row-gap: 0.2em; }
+  .blaettern { order: 3; flex-basis: 100%; justify-content: space-between; gap: 0.5em; }
+  .blaettern-link { max-width: 42%; }
+  #inhalt { flex-shrink: 0; max-width: none; }
+  .kopf-rechts { margin-left: auto; }
+  #autor { display: none; }
+}
+
+@media print {
+  .kopf .blaettern, .schrift { display: none; }
+  .kopf { position: static; }
+}
