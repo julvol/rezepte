@@ -14,7 +14,7 @@ Each item has a fixed number that stays the same when other items are added or r
 
 - [x] **#3 Reset font size:** an "A" button between A− and A+ that goes back to the default size; it is greyed out while the default size is used.
 - [ ] **#9 Timers from the steps:** durations in the steps ("45 Minuten gehen lassen", "10 Minuten backen") become tappable and start a countdown in the header, with a sound/vibration when it's done. Several timers at once.
-- [ ] **#10 Bigger photos:** tapping a photo opens it full screen (swipe or arrow keys between the photos of the recipe, tap or Esc to close).
+- [x] **#10 Bigger photos:** tapping a photo opens it full screen on a black background; with several photos in a recipe, ‹ / › buttons, the arrow keys or swiping switch between them (with a "2 / 3" counter), and only then turn the page again once it is closed. Tapping the photo or the background, × or Esc closes it.
 
 ## App
 

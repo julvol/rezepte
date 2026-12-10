@@ -250,6 +250,45 @@ button {
 .bilder .reihe { display: flex; justify-content: center; gap: 0.6em; flex-wrap: wrap; }
 .bilder .reihe + .reihe { margin-top: 0.6em; }
 .bilder img { max-width: 100%; max-height: 55vh; height: auto; object-fit: contain; }
+.bilder img { cursor: zoom-in; }
+
+/* photo full screen */
+.grossbild {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+  outline: none;
+}
+.grossbild[open] { display: flex; align-items: center; justify-content: center; }
+.grossbild::backdrop { background: transparent; }
+.grossbild img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-out; }
+body:has(.grossbild[open]) { overflow: hidden; }
+
+.gb-knopf {
+  position: absolute;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+}
+.gb-knopf:hover, .gb-knopf:focus-visible { background: rgba(255, 255, 255, 0.2); }
+.gb-knopf[hidden] { display: none; }
+.gb-zu { top: 0.6rem; right: 0.6rem; }
+.gb-zurueck, .gb-weiter { top: 50%; transform: translateY(-50%); font-size: 2.4rem; padding-bottom: 0.2em; }
+.gb-zurueck { left: 0.6rem; }
+.gb-weiter { right: 0.6rem; }
+.gb-zaehler { position: absolute; bottom: 0.8rem; left: 0; right: 0; text-align: center; font-size: 0.9rem; text-shadow: 0 0 4px #000; pointer-events: none; }
 
 .trenner { text-align: center; margin: 0.9em 0 0.4em; letter-spacing: 0.05em; }
 

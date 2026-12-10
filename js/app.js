@@ -402,6 +402,7 @@ function show() {
   const prev = pos > 0 ? data.pages[pos - 1] : page ? { slug: "" } : null;
   const next = page ? data.pages[pos + 1] : null;
 
+  if (grossbild.open) grossbild.close();
   if (!page) {
     seite.innerHTML = homeHtml(data);
     initSearch();
@@ -413,6 +414,7 @@ function show() {
     seite.innerHTML = recipeHtml(page);
     document.title = `${plainText(page.title)} – Rezepte`;
     for (const img of seite.querySelectorAll(".bilder img")) {
+      img.addEventListener("click", () => openPhoto(img));
       img.addEventListener("error", () => {
         const row = img.parentElement;
         img.remove();
@@ -469,14 +471,58 @@ function go(id) {
   if (!a.hidden) location.hash = a.getAttribute("href");
 }
 
+// ---------- photos full screen ----------
+
+const grossbild = document.createElement("dialog");
+grossbild.className = "grossbild";
+grossbild.setAttribute("aria-label", "Foto");
+grossbild.tabIndex = -1;
+grossbild.innerHTML = `
+  <img alt="">
+  <button type="button" class="gb-knopf gb-zu" aria-label="Schließen">×</button>
+  <button type="button" class="gb-knopf gb-zurueck" aria-label="Vorheriges Foto">‹</button>
+  <button type="button" class="gb-knopf gb-weiter" aria-label="Nächstes Foto">›</button>
+  <div class="gb-zaehler"></div>`;
+document.body.append(grossbild);
+let photos = [];
+let photoIndex = 0;
+
+function showPhoto(i) {
+  if (i < 0 || i >= photos.length) return;
+  photoIndex = i;
+  grossbild.querySelector("img").src = photos[i];
+  const several = photos.length > 1;
+  grossbild.querySelector(".gb-zurueck").hidden = !several || i === 0;
+  grossbild.querySelector(".gb-weiter").hidden = !several || i === photos.length - 1;
+  grossbild.querySelector(".gb-zaehler").textContent = several ? `${i + 1} / ${photos.length}` : "";
+}
+
+function openPhoto(img) {
+  const all = [...seite.querySelectorAll(".bilder img")];
+  photos = all.map((im) => im.src);
+  showPhoto(all.indexOf(img));
+  grossbild.showModal();
+  grossbild.focus(); // not the close button, which would show a focus ring right away
+}
+
+// a tap on the photo or the dark background closes it; the arrows switch photos
+grossbild.addEventListener("click", (e) => {
+  if (e.target.closest(".gb-zurueck")) showPhoto(photoIndex - 1);
+  else if (e.target.closest(".gb-weiter")) showPhoto(photoIndex + 1);
+  else grossbild.close();
+});
+
 document.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, textarea"))
     return;
-  if (e.key === "ArrowLeft") go("#zurueck");
+  if (grossbild.open) {
+    if (e.key === "ArrowLeft") showPhoto(photoIndex - 1);
+    else if (e.key === "ArrowRight") showPhoto(photoIndex + 1);
+  } else if (e.key === "ArrowLeft") go("#zurueck");
   else if (e.key === "ArrowRight") go("#weiter");
 });
 
-// swipe left / right to turn the page
+// swipe left / right to turn the page (or to switch photos while one is shown full screen)
 let touch = null;
 document.addEventListener(
   "touchstart",
@@ -499,7 +545,8 @@ document.addEventListener(
       Math.abs(dx) > 80 &&
       Math.abs(dx) > 2 * Math.abs(dy)
     )
-      go(dx < 0 ? "#weiter" : "#zurueck");
+      if (grossbild.open) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+      else go(dx < 0 ? "#weiter" : "#zurueck");
     touch = null;
   },
   { passive: true },

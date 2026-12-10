@@ -14,6 +14,7 @@ The recipes are written in markdown ([inhalt/](inhalt/)). From the same files:
 - Each recipe is a page of its own with its own link (e.g. `#/falafel`). To turn the pages, use the links in the header (‹ previous · Inhalt · next ›), the arrow keys, or swipe left/right on a tablet or phone.
 - The layout fits as much as possible on one screen, without scrolling. The ingredients ("Zutaten") and the steps ("Zubereitung") are shown either one below the other, as in the PDF (the ingredients possibly in 2 or 3 columns), or side by side. For every recipe and screen size, the arrangement that needs the least height is chosen. On a phone they are always one below the other.
 - A− / A+ change the font size; the setting is remembered. A resets it to the default.
+- Tapping a photo shows it full screen. With several photos, ‹ / ›, the arrow keys or swiping switch between them; tapping the photo, × or Esc closes it.
 - While a recipe is open, the screen stays on, so it does not turn off while cooking (where the browser supports it).
 - Each recipe page has a footer with its footnotes and its source ("Quelle"), at the bottom of the screen if the recipe is shorter. The page "Links zu den Originalrezepten" lists all sources, as in the PDF.
 
