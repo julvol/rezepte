@@ -313,8 +313,14 @@ document.addEventListener('touchend', (e) => {
 // font size
 const SIZES = [14, 15, 16, 17, 18, 20, 22, 24];
 function setSize(px) {
-  document.documentElement.style.setProperty('--schrift', `${px}px`);
-  localStorage.setItem('rezepte-schrift', String(px));
+  if (px) {
+    document.documentElement.style.setProperty('--schrift', `${px}px`);
+    localStorage.setItem('rezepte-schrift', String(px));
+  } else {
+    document.documentElement.style.removeProperty('--schrift');
+    localStorage.removeItem('rezepte-schrift');
+  }
+  $('#normal').disabled = !px;
   if (data) arrange(seite);
 }
 function stepSize(dir) {
@@ -324,8 +330,10 @@ function stepSize(dir) {
 }
 $('#kleiner').addEventListener('click', () => stepSize(-1));
 $('#groesser').addEventListener('click', () => stepSize(1));
+$('#normal').addEventListener('click', () => setSize(0));
 const saved = parseFloat(localStorage.getItem('rezepte-schrift'));
 if (SIZES.includes(saved)) document.documentElement.style.setProperty('--schrift', `${saved}px`);
+$('#normal').disabled = !SIZES.includes(saved);
 
 let resizeTimer = 0;
 window.addEventListener('resize', () => {

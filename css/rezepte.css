@@ -81,6 +81,7 @@ button {
 }
 
 .schrift button + button { margin-left: 0.25em; }
+.schrift button:disabled { color: #999; border-color: #ccc; }
 
 /* ---------- page ---------- */
 
