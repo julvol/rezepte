@@ -2,7 +2,7 @@
 
 Feature ideas for the [recipe website](https://julvol.github.io/rezepte/). They are about the website only: the PDF stays as it is unless an item says otherwise. Tick an item off once it's done, and remove items that are no longer wanted.
 
-Each item has a fixed number that stays the same when other items are added or removed. New items get the next free number (currently #17); numbers of removed items are not reused.
+Each item has a fixed number that stays the same when other items are added or removed. New items get the next free number (currently #18); numbers of removed items are not reused.
 
 ## Navigation and finding recipes
 
@@ -22,3 +22,4 @@ Each item has a fixed number that stays the same when other items are added or r
 
 - [x] **#14 Installable app and offline use:** a web app manifest with icons (a red "R" on yellow, like the section headings of the PDF) and a service worker (network first, as in discgolfstats), so the site can go on a tablet's or phone's home screen and opens offline: all recipes are stored on the first visit, photos and the PDF once they have been shown (a photo that isn't stored is left out offline).
 - [x] **#15 Dark mode:** a dark color scheme for cooking in the evening. It follows the system setting until the moon/sun button next to A− A A+ is used; then the choice is remembered. Lighter red for the marks and headings, photos slightly dimmed (full brightness full screen); printing stays black on white.
+- [ ] **#17 Link previews:** Open Graph tags, so a shared link to https://julvol.github.io/rezepte/ shows a proper preview in messengers, as on the [landing page](https://julvol.github.io/): title "Rezepte", description "Rezeptsammlung seit 2021." and a 1200×630 image with the "R" icon and a title block in LM Roman like on the start page ([suggestion](link-preview-suggestion.png)). The image is a static copy and has to be redrawn if the icon changes. Links to a single recipe get the same general preview, because the recipe is in the part after `#`, which crawlers ignore; a preview per recipe would need a separate page for each one.
