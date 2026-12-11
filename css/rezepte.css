@@ -100,14 +100,18 @@ button {
 .header-right .header-tools { margin-left: auto; }
 
 .nav-link {
+  /* only the name gets shortened (…), the arrows ‹ › always stay visible */
+  display: flex;
+  align-items: baseline;
+  gap: 0.25em;
   text-decoration: none;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   min-width: 0;
   padding: 0.15em 0.4em;
   border-radius: 3px;
 }
+.nav-link[hidden] { display: none; }
+.nav-link span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
 .nav-link:hover, .nav-link:focus-visible { background: var(--hover); }
 
