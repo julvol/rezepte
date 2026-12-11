@@ -2,13 +2,15 @@
 
 Feature ideas for the [recipe website](https://julvol.github.io/rezepte/). They are about the website only: the PDF stays as it is unless an item says otherwise. Tick an item off once it's done, and remove items that are no longer wanted.
 
-Each item has a fixed number that stays the same when other items are added or removed. New items get the next free number (currently #16); numbers of removed items are not reused.
+Each item has a fixed number that stays the same when other items are added or removed. New items get the next free number (currently #17); numbers of removed items are not reused.
 
 ## Navigation and finding recipes
 
 - [x] **#1 No next-recipe link on the start page:** the header navigation (‹ previous · Inhalt · next ›) is only shown on recipe pages and the links page; on the start page the arrow keys and swiping do nothing either.
 - [x] **#2 Table of contents in category columns:** one column per category on the start page (wrapping to fewer columns on narrow screens), "Links zu den Originalrezepten" at the end of the last column.
 - [x] **#4 Search:** a round button with a magnifying glass next to "Inhaltsverzeichnis" that expands into a search field (as in discgolfstats) and filters the table of contents while typing, by recipe name, ingredients and steps (e.g. "zwiebel knoblauch": all words have to match; case and umlauts ignored). Below each hit, the matching ingredients or a short excerpt of the step, highlighted; every category keeps its column ("keine Treffer"). Enter opens the first hit, Esc clears and closes; the search stays when going to a recipe and back.
+
+- [x] **#16 Addresses without #:** every recipe has a plain address like `julvol.github.io/rezepte/flammkuchen` (sub-recipes too, e.g. `…/rezepte/krautsalat`) instead of `…/rezepte/#/flammkuchen`. Old `#/` links still work and are turned into the new ones.
 
 ## Cooking
 

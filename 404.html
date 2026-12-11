@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rezepte</title>
+    <script>
+      // GitHub Pages has no file for the addresses of the recipes (…/rezepte/flammkuchen), so it shows this
+      // page. It forwards to the start page with the recipe after #/, and js/app.js turns that back into
+      // …/rezepte/flammkuchen without loading again. (Once the app is installed, sw.js answers instead.)
+      const path = location.pathname.replace(/\/+$/, "");
+      const cut = path.lastIndexOf("/") + 1;
+      location.replace(path.slice(0, cut) + "#/" + path.slice(cut));
+    </script>
+  </head>
+  <body></body>
+</html>

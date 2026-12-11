@@ -2,6 +2,7 @@
 // so a formatting mistake in a new recipe is noticed before it breaks the website or the PDF.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { loadRecipes, documentTex, inlineTex } from "../tools/md2tex.mjs";
 import { parseCategory, slugify, tocName, COLUMN_BREAK } from "../js/parser.js";
 import { fold, queryWords, searchUnit, matchUnit, highlightParts, excerpt } from "../js/search.js";
@@ -26,9 +27,12 @@ test("every recipe has ingredients (or sub-recipes) and only known metadata valu
   }
 });
 
-test("recipe links (#/slug) are unique", () => {
-  const slugs = recipes.map((r) => slugify(r.title));
+test("recipe addresses (…/rezepte/slug) are unique and no file or folder of the site has the same name", () => {
+  // sub-recipes get their own address too (…/rezepte/krautsalat), see show() in js/app.js
+  const slugs = ["links", ...recipes.flatMap((r) => [r, ...r.children]).map((n) => slugify(n.title))];
   assert.equal(new Set(slugs).size, slugs.length);
+  const root = readdirSync(new URL("..", import.meta.url)).map((f) => f.toLowerCase());
+  for (const s of slugs) assert.ok(!root.includes(s), s);
 });
 
 test("a column break is only used in ingredient lists set in two columns", () => {

@@ -56,14 +56,19 @@ self.addEventListener("fetch", (event) => {
 async function networkFirst(event) {
   const request = event.request;
   const cache = await caches.open(CACHE);
-  // the start page is stored as "./" ("index.html" too; the recipe is in the #hash, which never reaches
-  // the network). Other pages opened directly, like the PDF, keep their own address.
+  // the start page is stored as "./" ("index.html" too). The addresses of the recipes (…/rezepte/flammkuchen)
+  // are the start page as well: js/app.js shows the recipe. Other pages opened directly, like the PDF, keep
+  // their own address.
   const url = new URL(request.url);
   const startPage = new URL("./", self.registration.scope).pathname;
   const isStart = url.pathname === startPage || url.pathname === `${startPage}index.html`;
-  const cacheKey = isStart ? "./" : request;
+  const isRecipe =
+    request.mode === "navigate" &&
+    url.pathname.startsWith(startPage) &&
+    /^[^/.]+$/.test(url.pathname.slice(startPage.length));
+  const cacheKey = isStart || isRecipe ? "./" : request;
 
-  const fromNetwork = fetch(request).then((response) => {
+  const fromNetwork = fetch(isRecipe ? startPage : request).then((response) => {
     if (response.ok) {
       const copy = response.clone();
       event.waitUntil(cache.put(cacheKey, copy));

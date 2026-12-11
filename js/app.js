@@ -1,5 +1,7 @@
-// Website for the recipes: reads the markdown in inhalt/ and shows one recipe per view (#/slug),
-// with the table of contents as start view (#/) and the links to the original recipes (#/links).
+// Website for the recipes: reads the markdown in inhalt/ and shows one recipe per view (…/rezepte/slug),
+// with the table of contents as start view (…/rezepte/) and the links to the original recipes (…/rezepte/links).
+// The addresses are real paths (history.pushState); GitHub Pages answers them with 404.html, which
+// forwards to the start page (see there), and the service worker answers them with the start page.
 
 import {
   parseIndex,
@@ -186,7 +188,7 @@ function tocHtml(categories, words) {
           .map((t) => marked(t, words))
           .join(" · ")
       : "";
-    return `<li class="${cls}${match ? " hit" : ""}"><a href="#/${href}">${tocLabel(node, words)}${why ? `<span class="toc-why">${why}</span>` : ""}</a></li>`;
+    return `<li class="${cls}${match ? " hit" : ""}"><a href="${pageUrl(href)}">${tocLabel(node, words)}${why ? `<span class="toc-why">${why}</span>` : ""}</a></li>`;
   };
   const columns = [];
   categories.forEach((cat, i) => {
@@ -199,11 +201,11 @@ function tocHtml(categories, words) {
       if (!own && !subs.length) continue;
       items.push(item("toc-recipe", r.slug, r, own));
       for (const [s, m] of subs)
-        items.push(item("toc-sub", `${r.slug}/${s.slug}`, s, m));
+        items.push(item("toc-sub", s.slug, s, m));
     }
     if (!words.length && i === categories.length - 1) {
       items.push(
-        '<li class="toc-sec toc-links"><a href="#/links">Links zu den Originalrezepten</a></li>',
+        `<li class="toc-sec toc-links"><a href="${pageUrl("links")}">Links zu den Originalrezepten</a></li>`,
       );
     }
     // every category keeps its column while searching, so the columns don't jump while typing
@@ -293,7 +295,7 @@ function initSearch() {
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = toc.querySelector(".hit a"); // not a recipe that is only listed for its sub-recipes
-      if (first) location.hash = first.getAttribute("href");
+      if (first) navigate(first.getAttribute("href"));
     } else if (e.key === "Escape") {
       setQuery("");
       setOpen(false);
@@ -333,13 +335,13 @@ function recipeHtml(recipe) {
 /** Same list as the last page of the PDF (see linksTex in tools/md2tex.mjs). */
 function linksHtml(data) {
   const item = (n, slug) =>
-    `<li><a class="name" href="#/${slug}">${esc(n.meta.Quellenname || tocName(n))}</a>: ${sourceHtml(n.meta.Quelle)}</li>`;
+    `<li><a class="name" href="${pageUrl(slug)}">${esc(n.meta.Quellenname || tocName(n))}</a>: ${sourceHtml(n.meta.Quelle)}</li>`;
   const out = [];
   for (const cat of data.categories) {
     const withSource = cat.children
       .flatMap((r) => [
         [r, r.slug],
-        ...r.children.map((s) => [s, `${r.slug}/${s.slug}`]),
+        ...r.children.map((s) => [s, s.slug]),
       ])
       .filter(([n]) => n.meta.Quelle);
     if (cat.meta.Quelle) {
@@ -401,15 +403,61 @@ function setNav(id, page, text) {
   const a = $(id);
   a.hidden = !page;
   if (!page) return;
-  a.href = `#/${page.slug === "" ? "" : page.slug}`;
+  a.href = pageUrl(page.slug);
   if (text !== undefined) a.querySelector("span").textContent = text;
 }
 
+// the folder of index.html: /rezepte/ on GitHub, / with Live Server
+const BASE = new URL("../", import.meta.url).pathname;
+const pageUrl = (slug) => BASE + slug;
+
+// the slug in the address: "" for the start page, "flammkuchen", "links", or a sub-recipe ("krautsalat")
+function currentSlug() {
+  if (!location.pathname.startsWith(BASE)) return "";
+  const slug = decodeURIComponent(location.pathname.slice(BASE.length));
+  return slug === "index.html" ? "" : slug.replace(/\/+$/, "");
+}
+
+// old addresses (#/flammkuchen, #/grundrezepte/krautsalat) and the ones 404.html forwards to
+// become the new ones: …/rezepte/flammkuchen, …/rezepte/krautsalat
+function fromHash() {
+  if (!location.hash.startsWith("#/")) return;
+  const parts = location.hash.slice(2).split("/").filter(Boolean);
+  history.replaceState(null, "", pageUrl(parts.at(-1) ?? ""));
+}
+
+function navigate(href) {
+  const url = new URL(href, location.href);
+  if (url.pathname === location.pathname) history.replaceState(null, "", url);
+  else history.pushState(null, "", url);
+  show();
+}
+
+// links to pages of the site open without loading the page again
+function isPageLink(url) {
+  if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return false;
+  return /^[^/.]*$/.test(url.pathname.slice(BASE.length)); // not Rezepte.pdf, bilder/…
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a || !data || e.defaultPrevented || e.button !== 0) return;
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
+  const url = new URL(a.href);
+  if (!isPageLink(url)) return;
+  e.preventDefault();
+  navigate(url.href);
+});
+
 function show() {
-  const [slug = "", sub = ""] = decodeURIComponent(
-    location.hash.replace(/^#\/?/, ""),
-  ).split("/");
-  const pos = data.pages.findIndex((p) => p.slug === slug);
+  const slug = currentSlug();
+  let sub = "";
+  let pos = data.pages.findIndex((p) => p.slug === slug);
+  if (pos < 0) {
+    // a sub-recipe: its recipe's page, scrolled to it
+    pos = data.pages.findIndex((p) => p.children?.some((s) => s.slug === slug));
+    if (pos >= 0) sub = slug;
+    else if (slug) history.replaceState(null, "", pageUrl("")); // unknown: the start page
+  }
   const page = data.pages[pos];
   const prev = pos > 0 ? data.pages[pos - 1] : page ? { slug: "" } : null;
   const next = page ? data.pages[pos + 1] : null;
@@ -480,7 +528,7 @@ document.addEventListener("visibilitychange", () => {
 
 function go(id) {
   const a = $(id);
-  if (!a.hidden) location.hash = a.getAttribute("href");
+  if (!a.hidden) navigate(a.getAttribute("href"));
 }
 
 // ---------- photos full screen ----------
@@ -661,7 +709,12 @@ try {
   data = await loadAll();
   $("#version").textContent = data.index.version;
   await document.fonts.ready;
-  window.addEventListener("hashchange", show);
+  fromHash();
+  window.addEventListener("popstate", show);
+  window.addEventListener("hashchange", () => {
+    fromHash();
+    show();
+  });
   show();
 } catch (e) {
   pageEl.innerHTML = `<p class="error">Die Rezepte konnten nicht geladen werden.\n${esc(String(e.message || e))}</p>`;
