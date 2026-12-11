@@ -539,9 +539,10 @@ lightbox.setAttribute("aria-label", "Foto");
 lightbox.tabIndex = -1;
 lightbox.innerHTML = `
   <img alt="">
-  <button type="button" class="lightbox-button lightbox-close" aria-label="Schließen">×</button>
-  <button type="button" class="lightbox-button lightbox-prev" aria-label="Vorheriges Foto">‹</button>
-  <button type="button" class="lightbox-button lightbox-next" aria-label="Nächstes Foto">›</button>
+  <!-- icons instead of × ‹ ›, which no font centers in the circle -->
+  <button type="button" class="lightbox-button lightbox-close" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lightbox-button lightbox-prev" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lightbox-button lightbox-next" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5l7 7-7 7"/></svg></button>
   <div class="lightbox-counter"></div>`;
 document.body.append(lightbox);
 let photos = [];
