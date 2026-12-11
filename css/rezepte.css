@@ -20,7 +20,6 @@
   --grey: #666;
   --muted: #808080;
   --red: #f00;
-  --yellow: #ff0;
   --mark: #fff0a0;
   --target: #ffffb0;
   --error: #b00;
@@ -43,7 +42,6 @@
     --grey: #929292;
     --muted: #7a7a7a;
     --red: #e0645c;
-    --yellow: #3b3619;
     --mark: #5a4d14;
     --target: #433d1c;
     --error: #e46a64;
@@ -230,20 +228,6 @@ button {
 .marker { color: var(--red); font-weight: bold; }
 
 /* ---------- recipe ---------- */
-
-.section-title {
-  /* \section*{\fcolorbox{red}{yellow}{\textsc{\textcolor{red}{...}}}} */
-  display: inline-block;
-  margin: 0.4rem 0 0.2rem;
-  padding: 0.05em 0.25em 0;
-  font-family: 'LM Roman Caps', 'LM Roman', serif;
-  font-variant: small-caps;
-  font-weight: normal;
-  font-size: 1.44rem;
-  color: var(--red);
-  background: var(--yellow);
-  border: 1px solid var(--red);
-}
 
 .recipe h1 { font-size: 1.44rem; margin: 0.5rem 0 0.35rem; line-height: 1.2; }
 .recipe h2 { font-size: 1.1rem; margin: 0 0 0.3rem; }

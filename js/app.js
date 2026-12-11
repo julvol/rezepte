@@ -356,7 +356,7 @@ function linksHtml(data) {
       out.push(...withSource.map(([n, s]) => item(n, s)));
     }
   }
-  return `<article class="recipe links"><div class="recipe-content"><div class="section-title">Links zu den Originalrezepten</div><ul>${out.join("")}</ul></div><footer class="recipe-footer"><div class="source">${COPYRIGHT}</div></footer></article>`;
+  return `<article class="recipe links"><div class="recipe-content"><h1>Links zu den Originalrezepten</h1><ul>${out.join("")}</ul></div><footer class="recipe-footer"><div class="source">${COPYRIGHT}</div></footer></article>`;
 }
 
 // ---------- compact layout ----------
@@ -582,7 +582,8 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowRight") go("#next");
 });
 
-// swipe left / right to turn the page (or to switch photos while one is shown full screen)
+// swipe left / right to switch photos while one is shown full screen (turning the page by swiping was
+// removed: it happened by accident too easily)
 let touch = null;
 document.addEventListener(
   "touchstart",
@@ -597,7 +598,7 @@ document.addEventListener(
 document.addEventListener(
   "touchend",
   (e) => {
-    if (!touch) return;
+    if (!touch || !lightbox.open) return;
     const dx = e.changedTouches[0].clientX - touch.x;
     const dy = e.changedTouches[0].clientY - touch.y;
     if (
@@ -605,8 +606,7 @@ document.addEventListener(
       Math.abs(dx) > 80 &&
       Math.abs(dx) > 2 * Math.abs(dy)
     )
-      if (lightbox.open) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
-      else go(dx < 0 ? "#next" : "#prev");
+      showPhoto(photoIndex + (dx < 0 ? 1 : -1));
     touch = null;
   },
   { passive: true },

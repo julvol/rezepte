@@ -6,7 +6,7 @@ Each item has a fixed number that stays the same when other items are added or r
 
 ## Navigation and finding recipes
 
-- [x] **#1 No next-recipe link on the start page:** the header navigation (‹ previous · Inhalt · next ›) is only shown on recipe pages and the links page; on the start page the arrow keys and swiping do nothing either.
+- [x] **#1 No next-recipe link on the start page:** the header navigation (‹ previous · Inhalt · next ›) is only shown on recipe pages and the links page; on the start page the arrow keys do nothing either.
 - [x] **#2 Table of contents in category columns:** one column per category on the start page (wrapping to fewer columns on narrow screens), "Links zu den Originalrezepten" at the end of the last column.
 - [x] **#4 Search:** a round button with a magnifying glass next to "Inhaltsverzeichnis" that expands into a search field (as in discgolfstats) and filters the table of contents while typing, by recipe name, ingredients and steps (e.g. "zwiebel knoblauch": all words have to match; case and umlauts ignored). Below each hit, the matching ingredients or a short excerpt of the step, highlighted; every category keeps its column ("keine Treffer"). Enter opens the first hit, Esc clears and closes; the search stays when going to a recipe and back.
 
@@ -16,7 +16,7 @@ Each item has a fixed number that stays the same when other items are added or r
 
 - [x] **#3 Reset font size:** an "A" button between A− and A+ that goes back to the default size; it is greyed out while the default size is used.
 - [ ] **#9 Timers from the steps:** durations in the steps ("45 Minuten gehen lassen", "10 Minuten backen") become tappable and start a countdown in the header, with a sound/vibration when it's done. Several timers at once.
-- [x] **#10 Bigger photos:** tapping a photo opens it full screen on a black background; with several photos in a recipe, ‹ / › buttons, the arrow keys or swiping switch between them (with a "2 / 3" counter), and only then turn the page again once it is closed. Tapping the photo or the background, × or Esc closes it.
+- [x] **#10 Bigger photos:** tapping a photo opens it full screen on a black background; with several photos in a recipe, ‹ / › buttons, the arrow keys or swiping switch between them (with a "2 / 3" counter); the arrow keys only turn the page again once it is closed. Tapping the photo or the background, × or Esc closes it.
 
 ## App
 
