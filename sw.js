@@ -6,6 +6,8 @@
 //   files listed in inhalt/rezepte.md), so every recipe opens offline.
 // - Photos and the PDF are stored when they are first shown (8 MB each, too much to load up front).
 //   A photo that isn't stored is left out offline, like a missing photo.
+// - The PDF always waits for the network and is never taken from the browser's own cache, because an outdated
+//   PDF can't be told from the current one. Its stored copy is for offline use only.
 
 const CACHE = "rezepte";
 
@@ -66,9 +68,10 @@ async function networkFirst(event) {
     request.mode === "navigate" &&
     url.pathname.startsWith(startPage) &&
     /^[^/.]+$/.test(url.pathname.slice(startPage.length));
+  const isPdf = url.pathname.endsWith(".pdf");
   const cacheKey = isStart || isRecipe ? "./" : request;
 
-  const fromNetwork = fetch(isRecipe ? startPage : request).then((response) => {
+  const fromNetwork = fetch(isRecipe ? startPage : request, isPdf ? { cache: "no-cache" } : {}).then((response) => {
     if (response.ok) {
       const copy = response.clone();
       event.waitUntil(cache.put(cacheKey, copy));
@@ -77,7 +80,8 @@ async function networkFirst(event) {
   });
 
   const timeout = new Promise((resolve) => setTimeout(resolve, NETWORK_TIMEOUT));
-  const response = await Promise.race([fromNetwork.catch(() => undefined), timeout]);
+  const answer = fromNetwork.catch(() => undefined);
+  const response = await (isPdf ? answer : Promise.race([answer, timeout]));
   if (response?.ok) return response;
 
   // offline, slow or an error page (e.g. a Wi-Fi login): use the cache, or else what the network gives
