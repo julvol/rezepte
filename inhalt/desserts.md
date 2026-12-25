@@ -139,6 +139,29 @@ Seitenumbruch: nein
 **Zubereitung:**
 1. Kugeln formen und Vertiefungen eindrücken. Darein dann die Konfitüre geben.
 
+## Baumkuchenspitzen
+Quelle: https://www.einfachbacken.de/rezepte/baumkuchenspitzen-nach-omas-original-rezept
+
+**Zutaten:**
+- 5 Eier (M)
+- 1 Prise Salz
+- 200 g Zucker
+- 100 g Marzipanrohmasse
+- 3-4 EL Rum
+- 200 g weiche Butter
+- 120-125 g Mehl 405
+- 15 g Speisestärke
+- 400 g Kuvertüre Zartbitter oder Vollmilch
+- ca. 1,5 EL neutrales Öl
+
+**Zubereitung:**
+1. Die große Auflaufform einfetten und mit Backpapier auslegen. Ggf. Butter im Backofen bei niedriger Temperatur weich werden lassen.
+2. Eier trennen, Eiweiße im Rührbecher mit einer Prise Salz zu Eischnee verschlagen. Dabei die Hälfte des Zuckers einrieseln lassen.
+3. Marzipan grob raspeln und zusammen mit dem Rum mit Mixer (Schneebesenaufsatz) zu einer glatten Masse vermischen.
+4. Backofen auf Grillstufe 1 (bzw. 240 °C Ober-/Unterhitze) vorheizen mit Rost auf Höhe 3 (oberes Drittel). Butter, restlichen Zucker und Eigelbe mixen, anschließend mit einem Löffel zuerst die Marzipan-Rum-Masse und danch den Eischnee vorsichtig unterheben. Zuletzt Mehl und Speisestärke vermischen und ebenfalls kurz unterheben.
+5. 2-3 EL der Baumkuchenmasse in die Auflaufform geben. Mit Hilfe eines Tortenhebers gleichmäßig verteilen und 4 Minuten im Backofen backen, bis eine deutliche Bräunung an der Oberfläche entsteht. Für die restlichen mindestens sieben Teigschichten wiederholen. Abschließend den Teig in der Form vollständig abkühlen lassen.
+6. Später die Kuvertüre etwas kleinhacken und im Wasserbad bei gelegentlichem Rühren erhitzen. Aus dem Bad nehmen und Öl unterrühren. Sodann die in spitze Trapeze geschnittenen Baumkuchenstücke in der Schokolade wälzen, mit zwei Kuchengabeln überschüssige Schokolade abstreichen und auf Backpapier setzen. Vollständig abkühlen lassen.
+
 ## Mutzen
 
 **Zutaten:**
