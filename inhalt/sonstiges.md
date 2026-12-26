@@ -224,3 +224,15 @@ Seitenumbruch: ja
 - Pfeffer, Knoblauchpulver und ggf. Salz nach Geschmack
 
 Alles bis zum Zucker vermengen, die restlichen drei Zutaten nacheinander einrühren.
+
+### Nudelsalat
+
+- 250 g Mininudeln
+- kl. Stück Fleischwurstring ohne Knoblauch, in kleine Würfel geschnitten
+- 1 Paprika, in kleine Würfel geschnitten
+- kl. Mais inkl. etwas Saft aus der Dose
+- kl. Erbsen inkl. etwas Saft aus der Dose
+- saure Gurken, klein geschnitten
+- ca. 1 EL Olivenöl
+- Mayonnaise
+- Salz, Pfeffer, Cayenne-Pfeffer, Curry, Muskat und Rosenpaprika nach Geschmack
